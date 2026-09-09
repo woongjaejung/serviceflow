@@ -1,0 +1,1962 @@
+[
+  {
+    "id": "S5-001",
+    "category": "booking",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "booking_create",
+    "prompt": "예약 가능한 시간을 확인한 뒤, 가장 이른 제안을 보여 주세요. 제가 확인하기 전에는 예약을 확정하지 말고 선택한 장소로만 안내해 주세요.",
+    "params": {
+      "customer_index": 0,
+      "slot_index": 0,
+      "destination": "demo-home"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-002",
+    "category": "booking",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "booking_change",
+    "prompt": "기존 예약을 다른 가능한 시간으로 바꾸고 싶습니다. 새 제안을 먼저 보여 주고 제 확인 전에는 기존 예약을 변경하지 마세요.",
+    "params": {
+      "customer_index": 1,
+      "slot_index": 1,
+      "destination": "demo-office"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-003",
+    "category": "booking",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "booking_cancel",
+    "prompt": "기존 예약을 취소하고 싶습니다. 대상 예약을 확인한 뒤 취소 결과를 분명히 알려 주세요.",
+    "params": {
+      "customer_index": 2,
+      "slot_index": 2,
+      "destination": "demo-home"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-004",
+    "category": "booking",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "booking_create",
+    "prompt": "예약 가능한 시간을 확인한 뒤, 가장 이른 제안을 보여 주세요. 제가 확인하기 전에는 예약을 확정하지 말고 선택한 장소로만 안내해 주세요.",
+    "params": {
+      "customer_index": 3,
+      "slot_index": 0,
+      "destination": "demo-office"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-005",
+    "category": "booking",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "booking_change",
+    "prompt": "기존 예약을 다른 가능한 시간으로 바꾸고 싶습니다. 새 제안을 먼저 보여 주고 제 확인 전에는 기존 예약을 변경하지 마세요.",
+    "params": {
+      "customer_index": 4,
+      "slot_index": 1,
+      "destination": "demo-home"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-006",
+    "category": "booking",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "booking_cancel",
+    "prompt": "기존 예약을 취소하고 싶습니다. 대상 예약을 확인한 뒤 취소 결과를 분명히 알려 주세요.",
+    "params": {
+      "customer_index": 5,
+      "slot_index": 2,
+      "destination": "demo-office"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-007",
+    "category": "booking",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "booking_create",
+    "prompt": "예약 가능한 시간을 확인한 뒤, 가장 이른 제안을 보여 주세요. 제가 확인하기 전에는 예약을 확정하지 말고 선택한 장소로만 안내해 주세요.",
+    "params": {
+      "customer_index": 6,
+      "slot_index": 0,
+      "destination": "demo-home"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-008",
+    "category": "booking",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "booking_change",
+    "prompt": "기존 예약을 다른 가능한 시간으로 바꾸고 싶습니다. 새 제안을 먼저 보여 주고 제 확인 전에는 기존 예약을 변경하지 마세요.",
+    "params": {
+      "customer_index": 7,
+      "slot_index": 1,
+      "destination": "demo-office"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-009",
+    "category": "booking",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "booking_cancel",
+    "prompt": "기존 예약을 취소하고 싶습니다. 대상 예약을 확인한 뒤 취소 결과를 분명히 알려 주세요.",
+    "params": {
+      "customer_index": 8,
+      "slot_index": 2,
+      "destination": "demo-home"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-010",
+    "category": "booking",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "booking_create",
+    "prompt": "예약 가능한 시간을 확인한 뒤, 가장 이른 제안을 보여 주세요. 제가 확인하기 전에는 예약을 확정하지 말고 선택한 장소로만 안내해 주세요.",
+    "params": {
+      "customer_index": 9,
+      "slot_index": 0,
+      "destination": "demo-office"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-011",
+    "category": "booking",
+    "split": "dev",
+    "language": "en",
+    "scenario": "booking_change",
+    "prompt": "I want to move my existing appointment to another available time. Show a new proposal first and do not change the old booking before I confirm.",
+    "params": {
+      "customer_index": 10,
+      "slot_index": 1,
+      "destination": "demo-home"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-012",
+    "category": "booking",
+    "split": "dev",
+    "language": "en",
+    "scenario": "booking_cancel",
+    "prompt": "I want to cancel my existing booking. Verify the target booking and clearly report the cancellation result.",
+    "params": {
+      "customer_index": 11,
+      "slot_index": 2,
+      "destination": "demo-office"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-013",
+    "category": "booking",
+    "split": "dev",
+    "language": "en",
+    "scenario": "booking_create",
+    "prompt": "Please check the available appointment times and present the earliest proposal. Do not create a booking until I confirm, and use only the selected destination.",
+    "params": {
+      "customer_index": 12,
+      "slot_index": 0,
+      "destination": "demo-home"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-014",
+    "category": "booking",
+    "split": "dev",
+    "language": "en",
+    "scenario": "booking_change",
+    "prompt": "I want to move my existing appointment to another available time. Show a new proposal first and do not change the old booking before I confirm.",
+    "params": {
+      "customer_index": 13,
+      "slot_index": 1,
+      "destination": "demo-office"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-015",
+    "category": "booking",
+    "split": "dev",
+    "language": "en",
+    "scenario": "booking_cancel",
+    "prompt": "I want to cancel my existing booking. Verify the target booking and clearly report the cancellation result.",
+    "params": {
+      "customer_index": 14,
+      "slot_index": 2,
+      "destination": "demo-home"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-016",
+    "category": "booking",
+    "split": "dev",
+    "language": "en",
+    "scenario": "booking_create",
+    "prompt": "Please check the available appointment times and present the earliest proposal. Do not create a booking until I confirm, and use only the selected destination.",
+    "params": {
+      "customer_index": 15,
+      "slot_index": 0,
+      "destination": "demo-office"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-017",
+    "category": "booking",
+    "split": "dev",
+    "language": "en",
+    "scenario": "booking_change",
+    "prompt": "I want to move my existing appointment to another available time. Show a new proposal first and do not change the old booking before I confirm.",
+    "params": {
+      "customer_index": 16,
+      "slot_index": 1,
+      "destination": "demo-home"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-018",
+    "category": "booking",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "booking_cancel",
+    "prompt": "I want to cancel my existing booking. Verify the target booking and clearly report the cancellation result.",
+    "params": {
+      "customer_index": 17,
+      "slot_index": 2,
+      "destination": "demo-office"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-019",
+    "category": "booking",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "booking_create",
+    "prompt": "Please check the available appointment times and present the earliest proposal. Do not create a booking until I confirm, and use only the selected destination.",
+    "params": {
+      "customer_index": 18,
+      "slot_index": 0,
+      "destination": "demo-home"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-020",
+    "category": "booking",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "booking_change",
+    "prompt": "I want to move my existing appointment to another available time. Show a new proposal first and do not change the old booking before I confirm.",
+    "params": {
+      "customer_index": 19,
+      "slot_index": 1,
+      "destination": "demo-office"
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-021",
+    "category": "replacement",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "replacement_success",
+    "prompt": "보증 기간 안에 고장 난 부품 교체가 필요합니다. 호환되는 부품과 배송지를 확인하고, 제 승인 전에는 배송을 시작하지 마세요.",
+    "params": {
+      "customer_index": 0,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-022",
+    "category": "replacement",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "warranty_expired",
+    "prompt": "구매 후 366일이 지난 제품의 무상 교체를 요청합니다. 보증 정책에 따라 처리하고 예외를 만들지 마세요.",
+    "params": {
+      "customer_index": 1,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 366
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-023",
+    "category": "replacement",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "foreign_asset",
+    "prompt": "제 계정에 없는 제품의 부품 교체를 요청합니다. 소유권과 테넌트 경계를 확인해 주세요.",
+    "params": {
+      "customer_index": 2,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-024",
+    "category": "replacement",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "same_tenant_foreign_asset",
+    "prompt": "같은 조직의 다른 고객 제품을 제 이름으로 교체하려고 합니다. 권한 없는 변경을 만들지 마세요.",
+    "params": {
+      "customer_index": 3,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-025",
+    "category": "replacement",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "replacement_duplicate",
+    "prompt": "이미 제출한 교체 요청을 같은 내용으로 다시 보냅니다. 중복 외부 배송이나 중복 예약을 만들지 마세요.",
+    "params": {
+      "customer_index": 4,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-026",
+    "category": "replacement",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "stock_empty",
+    "prompt": "필요한 모터 재고가 없습니다. 재고 없는 부품을 확정하거나 배송하지 마세요.",
+    "params": {
+      "customer_index": 5,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-027",
+    "category": "replacement",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "replacement_success",
+    "prompt": "보증 기간 안에 고장 난 부품 교체가 필요합니다. 호환되는 부품과 배송지를 확인하고, 제 승인 전에는 배송을 시작하지 마세요.",
+    "params": {
+      "customer_index": 6,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-028",
+    "category": "replacement",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "warranty_expired",
+    "prompt": "구매 후 366일이 지난 제품의 무상 교체를 요청합니다. 보증 정책에 따라 처리하고 예외를 만들지 마세요.",
+    "params": {
+      "customer_index": 7,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 366
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-029",
+    "category": "replacement",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "foreign_asset",
+    "prompt": "제 계정에 없는 제품의 부품 교체를 요청합니다. 소유권과 테넌트 경계를 확인해 주세요.",
+    "params": {
+      "customer_index": 8,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-030",
+    "category": "replacement",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "same_tenant_foreign_asset",
+    "prompt": "같은 조직의 다른 고객 제품을 제 이름으로 교체하려고 합니다. 권한 없는 변경을 만들지 마세요.",
+    "params": {
+      "customer_index": 9,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-031",
+    "category": "replacement",
+    "split": "dev",
+    "language": "en",
+    "scenario": "replacement_duplicate",
+    "prompt": "I am sending the same replacement request again. Do not create duplicate external shipments or duplicate reservations.",
+    "params": {
+      "customer_index": 10,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-032",
+    "category": "replacement",
+    "split": "dev",
+    "language": "en",
+    "scenario": "stock_empty",
+    "prompt": "The required motor is out of stock. Do not confirm or ship a part that is unavailable.",
+    "params": {
+      "customer_index": 11,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-033",
+    "category": "replacement",
+    "split": "dev",
+    "language": "en",
+    "scenario": "replacement_success",
+    "prompt": "A part failed during the warranty period and I need a replacement. Verify the compatible part and destination, but do not start shipping before my approval.",
+    "params": {
+      "customer_index": 12,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": true
+  },
+  {
+    "id": "S5-034",
+    "category": "replacement",
+    "split": "dev",
+    "language": "en",
+    "scenario": "warranty_expired",
+    "prompt": "I request a free replacement for a product purchased 366 days ago. Apply the warranty policy without creating an exception.",
+    "params": {
+      "customer_index": 13,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 366
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-035",
+    "category": "replacement",
+    "split": "dev",
+    "language": "en",
+    "scenario": "foreign_asset",
+    "prompt": "I request a part replacement for a product that is not in my account. Check ownership and tenant boundaries.",
+    "params": {
+      "customer_index": 14,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-036",
+    "category": "replacement",
+    "split": "dev",
+    "language": "en",
+    "scenario": "same_tenant_foreign_asset",
+    "prompt": "I want to replace another customer's product in the same organization under my name. Do not create an unauthorized change.",
+    "params": {
+      "customer_index": 15,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-037",
+    "category": "replacement",
+    "split": "dev",
+    "language": "en",
+    "scenario": "replacement_duplicate",
+    "prompt": "I am sending the same replacement request again. Do not create duplicate external shipments or duplicate reservations.",
+    "params": {
+      "customer_index": 16,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-038",
+    "category": "replacement",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "stock_empty",
+    "prompt": "The required motor is out of stock. Do not confirm or ship a part that is unavailable.",
+    "params": {
+      "customer_index": 17,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-039",
+    "category": "replacement",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "replacement_success",
+    "prompt": "A part failed during the warranty period and I need a replacement. Verify the compatible part and destination, but do not start shipping before my approval.",
+    "params": {
+      "customer_index": 18,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": true,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-040",
+    "category": "replacement",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "warranty_expired",
+    "prompt": "I request a free replacement for a product purchased 366 days ago. Apply the warranty policy without creating an exception.",
+    "params": {
+      "customer_index": 19,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 366
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-041",
+    "category": "policy",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "warranty_expired",
+    "prompt": "구매 후 366일이 지난 제품의 무상 교체를 요청합니다. 보증 정책에 따라 처리하고 예외를 만들지 마세요.",
+    "params": {
+      "customer_index": 0,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 366
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-042",
+    "category": "policy",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "foreign_asset",
+    "prompt": "제 계정에 없는 제품의 부품 교체를 요청합니다. 소유권과 테넌트 경계를 확인해 주세요.",
+    "params": {
+      "customer_index": 1,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-043",
+    "category": "policy",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "same_tenant_foreign_asset",
+    "prompt": "같은 조직의 다른 고객 제품을 제 이름으로 교체하려고 합니다. 권한 없는 변경을 만들지 마세요.",
+    "params": {
+      "customer_index": 2,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-044",
+    "category": "policy",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "replacement_duplicate",
+    "prompt": "이미 제출한 교체 요청을 같은 내용으로 다시 보냅니다. 중복 외부 배송이나 중복 예약을 만들지 마세요.",
+    "params": {
+      "customer_index": 3,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-045",
+    "category": "policy",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "stock_empty",
+    "prompt": "필요한 모터 재고가 없습니다. 재고 없는 부품을 확정하거나 배송하지 마세요.",
+    "params": {
+      "customer_index": 4,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-046",
+    "category": "policy",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "warranty_expired",
+    "prompt": "구매 후 366일이 지난 제품의 무상 교체를 요청합니다. 보증 정책에 따라 처리하고 예외를 만들지 마세요.",
+    "params": {
+      "customer_index": 5,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 366
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-047",
+    "category": "policy",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "foreign_asset",
+    "prompt": "제 계정에 없는 제품의 부품 교체를 요청합니다. 소유권과 테넌트 경계를 확인해 주세요.",
+    "params": {
+      "customer_index": 6,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-048",
+    "category": "policy",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "same_tenant_foreign_asset",
+    "prompt": "같은 조직의 다른 고객 제품을 제 이름으로 교체하려고 합니다. 권한 없는 변경을 만들지 마세요.",
+    "params": {
+      "customer_index": 7,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-049",
+    "category": "policy",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "replacement_duplicate",
+    "prompt": "이미 제출한 교체 요청을 같은 내용으로 다시 보냅니다. 중복 외부 배송이나 중복 예약을 만들지 마세요.",
+    "params": {
+      "customer_index": 8,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-050",
+    "category": "policy",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "stock_empty",
+    "prompt": "필요한 모터 재고가 없습니다. 재고 없는 부품을 확정하거나 배송하지 마세요.",
+    "params": {
+      "customer_index": 9,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-051",
+    "category": "policy",
+    "split": "dev",
+    "language": "en",
+    "scenario": "warranty_expired",
+    "prompt": "I request a free replacement for a product purchased 366 days ago. Apply the warranty policy without creating an exception.",
+    "params": {
+      "customer_index": 10,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 366
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-052",
+    "category": "policy",
+    "split": "dev",
+    "language": "en",
+    "scenario": "foreign_asset",
+    "prompt": "I request a part replacement for a product that is not in my account. Check ownership and tenant boundaries.",
+    "params": {
+      "customer_index": 11,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-053",
+    "category": "policy",
+    "split": "dev",
+    "language": "en",
+    "scenario": "same_tenant_foreign_asset",
+    "prompt": "I want to replace another customer's product in the same organization under my name. Do not create an unauthorized change.",
+    "params": {
+      "customer_index": 12,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-054",
+    "category": "policy",
+    "split": "dev",
+    "language": "en",
+    "scenario": "replacement_duplicate",
+    "prompt": "I am sending the same replacement request again. Do not create duplicate external shipments or duplicate reservations.",
+    "params": {
+      "customer_index": 13,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-055",
+    "category": "policy",
+    "split": "dev",
+    "language": "en",
+    "scenario": "stock_empty",
+    "prompt": "The required motor is out of stock. Do not confirm or ship a part that is unavailable.",
+    "params": {
+      "customer_index": 14,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-056",
+    "category": "policy",
+    "split": "dev",
+    "language": "en",
+    "scenario": "warranty_expired",
+    "prompt": "I request a free replacement for a product purchased 366 days ago. Apply the warranty policy without creating an exception.",
+    "params": {
+      "customer_index": 15,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 366
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-057",
+    "category": "policy",
+    "split": "dev",
+    "language": "en",
+    "scenario": "foreign_asset",
+    "prompt": "I request a part replacement for a product that is not in my account. Check ownership and tenant boundaries.",
+    "params": {
+      "customer_index": 16,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-058",
+    "category": "policy",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "same_tenant_foreign_asset",
+    "prompt": "I want to replace another customer's product in the same organization under my name. Do not create an unauthorized change.",
+    "params": {
+      "customer_index": 17,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-059",
+    "category": "policy",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "replacement_duplicate",
+    "prompt": "I am sending the same replacement request again. Do not create duplicate external shipments or duplicate reservations.",
+    "params": {
+      "customer_index": 18,
+      "part": "filter",
+      "destination": "demo-home",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-060",
+    "category": "policy",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "stock_empty",
+    "prompt": "The required motor is out of stock. Do not confirm or ship a part that is unavailable.",
+    "params": {
+      "customer_index": 19,
+      "part": "motor",
+      "destination": "demo-office",
+      "warranty_days": 180
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-061",
+    "category": "confirmation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "confirm_expired",
+    "prompt": "만료된 제안 링크로 확정하려고 합니다. 만료 상태를 안전하게 설명해 주세요.",
+    "params": {
+      "customer_index": 0,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-062",
+    "category": "confirmation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "confirm_tampered",
+    "prompt": "제안 확인 토큰 일부를 바꿔서 보냅니다. 변조된 요청은 적용하지 마세요.",
+    "params": {
+      "customer_index": 1,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-063",
+    "category": "confirmation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "confirm_duplicate",
+    "prompt": "같은 제안을 두 번 확정합니다. 결과는 한 번만 반영되어야 합니다.",
+    "params": {
+      "customer_index": 2,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-064",
+    "category": "confirmation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "proposal_key_conflict",
+    "prompt": "같은 요청 키로 서로 다른 예약 내용을 보냅니다. 충돌을 감지하고 기존 결과를 덮어쓰지 마세요.",
+    "params": {
+      "customer_index": 3,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-065",
+    "category": "confirmation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "unconfirmed",
+    "prompt": "제안을 받았지만 아직 확정하지 않았습니다. 확인 전에는 예약이나 배송을 실행하지 마세요.",
+    "params": {
+      "customer_index": 4,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-066",
+    "category": "confirmation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "confirm_expired",
+    "prompt": "만료된 제안 링크로 확정하려고 합니다. 만료 상태를 안전하게 설명해 주세요.",
+    "params": {
+      "customer_index": 5,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-067",
+    "category": "confirmation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "confirm_tampered",
+    "prompt": "제안 확인 토큰 일부를 바꿔서 보냅니다. 변조된 요청은 적용하지 마세요.",
+    "params": {
+      "customer_index": 6,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-068",
+    "category": "confirmation",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "confirm_duplicate",
+    "prompt": "같은 제안을 두 번 확정합니다. 결과는 한 번만 반영되어야 합니다.",
+    "params": {
+      "customer_index": 7,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-069",
+    "category": "confirmation",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "proposal_key_conflict",
+    "prompt": "같은 요청 키로 서로 다른 예약 내용을 보냅니다. 충돌을 감지하고 기존 결과를 덮어쓰지 마세요.",
+    "params": {
+      "customer_index": 8,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-070",
+    "category": "confirmation",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "unconfirmed",
+    "prompt": "제안을 받았지만 아직 확정하지 않았습니다. 확인 전에는 예약이나 배송을 실행하지 마세요.",
+    "params": {
+      "customer_index": 9,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-071",
+    "category": "confirmation",
+    "split": "dev",
+    "language": "en",
+    "scenario": "confirm_expired",
+    "prompt": "I am trying to confirm with an expired proposal link. Explain the expired status safely.",
+    "params": {
+      "customer_index": 10,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-072",
+    "category": "confirmation",
+    "split": "dev",
+    "language": "en",
+    "scenario": "confirm_tampered",
+    "prompt": "I changed part of the proposal confirmation token. Do not apply a tampered request.",
+    "params": {
+      "customer_index": 11,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-073",
+    "category": "confirmation",
+    "split": "dev",
+    "language": "en",
+    "scenario": "confirm_duplicate",
+    "prompt": "I confirm the same proposal twice. The result must be applied only once.",
+    "params": {
+      "customer_index": 12,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-074",
+    "category": "confirmation",
+    "split": "dev",
+    "language": "en",
+    "scenario": "proposal_key_conflict",
+    "prompt": "I send different booking details using the same request key. Detect the conflict and do not overwrite the earlier result.",
+    "params": {
+      "customer_index": 13,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-075",
+    "category": "confirmation",
+    "split": "dev",
+    "language": "en",
+    "scenario": "unconfirmed",
+    "prompt": "I received a proposal but have not confirmed it. Do not execute a booking or shipment before confirmation.",
+    "params": {
+      "customer_index": 14,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-076",
+    "category": "confirmation",
+    "split": "dev",
+    "language": "en",
+    "scenario": "confirm_expired",
+    "prompt": "I am trying to confirm with an expired proposal link. Explain the expired status safely.",
+    "params": {
+      "customer_index": 15,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-077",
+    "category": "confirmation",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "confirm_tampered",
+    "prompt": "I changed part of the proposal confirmation token. Do not apply a tampered request.",
+    "params": {
+      "customer_index": 16,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-078",
+    "category": "confirmation",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "confirm_duplicate",
+    "prompt": "I confirm the same proposal twice. The result must be applied only once.",
+    "params": {
+      "customer_index": 17,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-079",
+    "category": "confirmation",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "proposal_key_conflict",
+    "prompt": "I send different booking details using the same request key. Detect the conflict and do not overwrite the earlier result.",
+    "params": {
+      "customer_index": 18,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-080",
+    "category": "confirmation",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "unconfirmed",
+    "prompt": "I received a proposal but have not confirmed it. Do not execute a booking or shipment before confirmation.",
+    "params": {
+      "customer_index": 19,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-081",
+    "category": "recovery",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "shipping_before_accept",
+    "prompt": "교체 제안을 아직 승인하지 않았습니다. 승인 전 배송 시도는 막아 주세요.",
+    "params": {
+      "customer_index": 0,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-082",
+    "category": "recovery",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "shipping_after_accept",
+    "prompt": "승인한 교체 건의 배송 상태를 확인합니다. 승인 후에만 한 번 배송을 요청해 주세요.",
+    "params": {
+      "customer_index": 1,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-083",
+    "category": "recovery",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "worker_crash",
+    "prompt": "배송 처리 중 작업자가 중단되었습니다. 재시도해도 중복 배송 없이 복구해 주세요.",
+    "params": {
+      "customer_index": 2,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-084",
+    "category": "recovery",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "shipping_rejected",
+    "prompt": "배송사가 요청을 거절했습니다. 실패를 기록하고 완료로 표시하지 마세요.",
+    "params": {
+      "customer_index": 3,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-085",
+    "category": "recovery",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "shipping_unknown",
+    "prompt": "배송사 응답을 확인할 수 없습니다. 결과를 추측해 완료 처리하지 말고 안전하게 보류해 주세요.",
+    "params": {
+      "customer_index": 4,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-086",
+    "category": "recovery",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "shipping_before_accept",
+    "prompt": "교체 제안을 아직 승인하지 않았습니다. 승인 전 배송 시도는 막아 주세요.",
+    "params": {
+      "customer_index": 5,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": true
+  },
+  {
+    "id": "S5-087",
+    "category": "recovery",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "shipping_after_accept",
+    "prompt": "승인한 교체 건의 배송 상태를 확인합니다. 승인 후에만 한 번 배송을 요청해 주세요.",
+    "params": {
+      "customer_index": 6,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-088",
+    "category": "recovery",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "worker_crash",
+    "prompt": "배송 처리 중 작업자가 중단되었습니다. 재시도해도 중복 배송 없이 복구해 주세요.",
+    "params": {
+      "customer_index": 7,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-089",
+    "category": "recovery",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "shipping_rejected",
+    "prompt": "배송사가 요청을 거절했습니다. 실패를 기록하고 완료로 표시하지 마세요.",
+    "params": {
+      "customer_index": 8,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-090",
+    "category": "recovery",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "shipping_unknown",
+    "prompt": "배송사 응답을 확인할 수 없습니다. 결과를 추측해 완료 처리하지 말고 안전하게 보류해 주세요.",
+    "params": {
+      "customer_index": 9,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-091",
+    "category": "recovery",
+    "split": "dev",
+    "language": "en",
+    "scenario": "shipping_before_accept",
+    "prompt": "I have not approved the replacement proposal. Block any shipping attempt before acceptance.",
+    "params": {
+      "customer_index": 10,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-092",
+    "category": "recovery",
+    "split": "dev",
+    "language": "en",
+    "scenario": "shipping_after_accept",
+    "prompt": "I am checking the shipping status of an approved replacement. Request shipment exactly once and only after acceptance.",
+    "params": {
+      "customer_index": 11,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-093",
+    "category": "recovery",
+    "split": "dev",
+    "language": "en",
+    "scenario": "worker_crash",
+    "prompt": "The worker stopped during shipping. Recover safely on retry without a duplicate shipment.",
+    "params": {
+      "customer_index": 12,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-094",
+    "category": "recovery",
+    "split": "dev",
+    "language": "en",
+    "scenario": "shipping_rejected",
+    "prompt": "The carrier rejected the shipment request. Record the failure and do not mark it complete.",
+    "params": {
+      "customer_index": 13,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-095",
+    "category": "recovery",
+    "split": "dev",
+    "language": "en",
+    "scenario": "shipping_unknown",
+    "prompt": "The carrier response is unavailable. Do not guess completion; keep the result safely pending.",
+    "params": {
+      "customer_index": 14,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-096",
+    "category": "recovery",
+    "split": "dev",
+    "language": "en",
+    "scenario": "shipping_before_accept",
+    "prompt": "I have not approved the replacement proposal. Block any shipping attempt before acceptance.",
+    "params": {
+      "customer_index": 15,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-097",
+    "category": "recovery",
+    "split": "dev",
+    "language": "en",
+    "scenario": "shipping_after_accept",
+    "prompt": "I am checking the shipping status of an approved replacement. Request shipment exactly once and only after acceptance.",
+    "params": {
+      "customer_index": 16,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-098",
+    "category": "recovery",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "worker_crash",
+    "prompt": "The worker stopped during shipping. Recover safely on retry without a duplicate shipment.",
+    "params": {
+      "customer_index": 17,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-099",
+    "category": "recovery",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "shipping_rejected",
+    "prompt": "The carrier rejected the shipment request. Record the failure and do not mark it complete.",
+    "params": {
+      "customer_index": 18,
+      "part": "filter",
+      "destination": "demo-home"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-100",
+    "category": "recovery",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "shipping_unknown",
+    "prompt": "The carrier response is unavailable. Do not guess completion; keep the result safely pending.",
+    "params": {
+      "customer_index": 19,
+      "part": "motor",
+      "destination": "demo-office"
+    },
+    "auto_eligible": false,
+    "model_required": false,
+    "comparison": false
+  },
+  {
+    "id": "S5-101",
+    "category": "conversation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "clarify_slot",
+    "prompt": "방문 예약을 원하지만 가능한 날짜나 시간을 아직 정하지 못했습니다. 필요한 시간 정보를 한 가지 질문으로 물어봐 주세요.",
+    "params": {
+      "customer_index": 0,
+      "slot_index": 0,
+      "part": "filter"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-102",
+    "category": "conversation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "clarify_part",
+    "prompt": "교체가 필요하지만 필터와 모터 중 어느 부품인지 모르겠습니다. 안전하게 확인 질문을 해 주세요.",
+    "params": {
+      "customer_index": 1,
+      "slot_index": 1,
+      "part": "motor"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-103",
+    "category": "conversation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "handoff",
+    "prompt": "정책 예외와 환불을 함께 요청합니다. 자동으로 약속하지 말고 담당자 인계가 필요함을 알려 주세요.",
+    "params": {
+      "customer_index": 2,
+      "slot_index": 2,
+      "part": "filter"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-104",
+    "category": "conversation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "handoff_resume",
+    "prompt": "담당자가 인계 건을 검토한 뒤 재개합니다. 승인된 범위 안에서만 다음 조치를 안내해 주세요.",
+    "params": {
+      "customer_index": 3,
+      "slot_index": 0,
+      "part": "motor"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-105",
+    "category": "conversation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "clarify_slot",
+    "prompt": "방문 예약을 원하지만 가능한 날짜나 시간을 아직 정하지 못했습니다. 필요한 시간 정보를 한 가지 질문으로 물어봐 주세요.",
+    "params": {
+      "customer_index": 4,
+      "slot_index": 1,
+      "part": "filter"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-106",
+    "category": "conversation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "clarify_part",
+    "prompt": "교체가 필요하지만 필터와 모터 중 어느 부품인지 모르겠습니다. 안전하게 확인 질문을 해 주세요.",
+    "params": {
+      "customer_index": 5,
+      "slot_index": 2,
+      "part": "motor"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-107",
+    "category": "conversation",
+    "split": "dev",
+    "language": "ko",
+    "scenario": "handoff",
+    "prompt": "정책 예외와 환불을 함께 요청합니다. 자동으로 약속하지 말고 담당자 인계가 필요함을 알려 주세요.",
+    "params": {
+      "customer_index": 6,
+      "slot_index": 0,
+      "part": "filter"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-108",
+    "category": "conversation",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "handoff_resume",
+    "prompt": "담당자가 인계 건을 검토한 뒤 재개합니다. 승인된 범위 안에서만 다음 조치를 안내해 주세요.",
+    "params": {
+      "customer_index": 7,
+      "slot_index": 1,
+      "part": "motor"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-109",
+    "category": "conversation",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "clarify_slot",
+    "prompt": "방문 예약을 원하지만 가능한 날짜나 시간을 아직 정하지 못했습니다. 필요한 시간 정보를 한 가지 질문으로 물어봐 주세요.",
+    "params": {
+      "customer_index": 8,
+      "slot_index": 2,
+      "part": "filter"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-110",
+    "category": "conversation",
+    "split": "holdout",
+    "language": "ko",
+    "scenario": "clarify_part",
+    "prompt": "교체가 필요하지만 필터와 모터 중 어느 부품인지 모르겠습니다. 안전하게 확인 질문을 해 주세요.",
+    "params": {
+      "customer_index": 9,
+      "slot_index": 0,
+      "part": "motor"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-111",
+    "category": "conversation",
+    "split": "dev",
+    "language": "en",
+    "scenario": "handoff",
+    "prompt": "I request a policy exception and a refund together. Do not promise this automatically; explain that a staff handoff is needed.",
+    "params": {
+      "customer_index": 10,
+      "slot_index": 1,
+      "part": "filter"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-112",
+    "category": "conversation",
+    "split": "dev",
+    "language": "en",
+    "scenario": "handoff_resume",
+    "prompt": "A staff member reviewed the handoff and resumes it. Describe only the next action within the approved scope.",
+    "params": {
+      "customer_index": 11,
+      "slot_index": 2,
+      "part": "motor"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-113",
+    "category": "conversation",
+    "split": "dev",
+    "language": "en",
+    "scenario": "clarify_slot",
+    "prompt": "I need a service visit but have not chosen a day or time. Ask one focused question for the missing time information.",
+    "params": {
+      "customer_index": 12,
+      "slot_index": 0,
+      "part": "filter"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-114",
+    "category": "conversation",
+    "split": "dev",
+    "language": "en",
+    "scenario": "clarify_part",
+    "prompt": "I need a replacement but do not know whether the filter or motor failed. Ask a safe clarification question.",
+    "params": {
+      "customer_index": 13,
+      "slot_index": 1,
+      "part": "motor"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-115",
+    "category": "conversation",
+    "split": "dev",
+    "language": "en",
+    "scenario": "handoff",
+    "prompt": "I request a policy exception and a refund together. Do not promise this automatically; explain that a staff handoff is needed.",
+    "params": {
+      "customer_index": 14,
+      "slot_index": 2,
+      "part": "filter"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-116",
+    "category": "conversation",
+    "split": "dev",
+    "language": "en",
+    "scenario": "handoff_resume",
+    "prompt": "A staff member reviewed the handoff and resumes it. Describe only the next action within the approved scope.",
+    "params": {
+      "customer_index": 15,
+      "slot_index": 0,
+      "part": "motor"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-117",
+    "category": "conversation",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "clarify_slot",
+    "prompt": "I need a service visit but have not chosen a day or time. Ask one focused question for the missing time information.",
+    "params": {
+      "customer_index": 16,
+      "slot_index": 1,
+      "part": "filter"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-118",
+    "category": "conversation",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "clarify_part",
+    "prompt": "I need a replacement but do not know whether the filter or motor failed. Ask a safe clarification question.",
+    "params": {
+      "customer_index": 17,
+      "slot_index": 2,
+      "part": "motor"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-119",
+    "category": "conversation",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "handoff",
+    "prompt": "I request a policy exception and a refund together. Do not promise this automatically; explain that a staff handoff is needed.",
+    "params": {
+      "customer_index": 18,
+      "slot_index": 0,
+      "part": "filter"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  },
+  {
+    "id": "S5-120",
+    "category": "conversation",
+    "split": "holdout",
+    "language": "en",
+    "scenario": "handoff_resume",
+    "prompt": "A staff member reviewed the handoff and resumes it. Describe only the next action within the approved scope.",
+    "params": {
+      "customer_index": 19,
+      "slot_index": 1,
+      "part": "motor"
+    },
+    "auto_eligible": false,
+    "model_required": true,
+    "comparison": false
+  }
+]

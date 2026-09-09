@@ -1,0 +1,10 @@
+FROM node:24.2.0-bookworm-slim@sha256:b30c143a092c7dced8e17ad67a8783c03234d4844ee84c39090c9780491aaf89 AS build
+WORKDIR /web
+COPY apps/web/package*.json ./
+RUN npm ci
+COPY apps/web/index.html apps/web/tsconfig*.json apps/web/vite.config.ts ./
+COPY apps/web/src/ ./src/
+RUN npm run build
+FROM caddy:2-alpine@sha256:5f5c8640aae01df9654968d946d8f1a56c497f1dd5c5cda4cf95ab7c14d58648
+COPY --from=build /web/dist /srv/web
+COPY ops/container/Caddyfile.rehearsal /etc/caddy/Caddyfile

@@ -1,0 +1,92 @@
+# Isolated local packaging rehearsal. Public synthetic credentials; no real key or login.
+name: serviceflow-container-rehearsal
+x-app: &app
+  image: serviceflow-api:rehearsal
+  build:
+    context: ../..
+    dockerfile: ops/container/Dockerfile.api
+  environment: &app-env
+    SERVICEFLOW_DATABASE_URL: postgresql+psycopg://serviceflow:rehearsal_only@db:5432/serviceflow
+    SERVICEFLOW_ENVIRONMENT: development
+    SERVICEFLOW_SYNTHETIC_AUTH: 'true'
+    SERVICEFLOW_OIDC_ENABLED: 'false'
+    SERVICEFLOW_LLM_MODE: fake
+    SERVICEFLOW_LLM_MAX_CALLS: '0'
+    SERVICEFLOW_LLM_BUDGET_MICRO_USD: '0'
+    SERVICEFLOW_TELEMETRY_ENABLED: 'false'
+    SERVICEFLOW_WRITE_PAUSE_FILE: /app/.local/WRITE_PAUSED
+  volumes:
+    - state:/app/.local
+  security_opt:
+    - no-new-privileges:true
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs: [/tmp]
+  stop_grace_period: 30s
+services:
+  db:
+    image: postgres:17.11-bookworm@sha256:051f7b7b3abdd564d5d1bd1e8c4b9c1b6e77087d1dd22020ede611c096a272e0
+    environment:
+      POSTGRES_USER: serviceflow
+      POSTGRES_PASSWORD: rehearsal_only
+      POSTGRES_DB: serviceflow
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U serviceflow -d serviceflow']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  migrate:
+    <<: *app
+    command: [alembic, upgrade, head]
+    depends_on:
+      db: {condition: service_healthy}
+  seed:
+    <<: *app
+    # Seed retains its loopback-only safety check inside the isolated DB namespace.
+    network_mode: service:db
+    environment:
+      <<: *app-env
+      SERVICEFLOW_DATABASE_URL: postgresql+psycopg://serviceflow:rehearsal_only@127.0.0.1:5432/serviceflow
+    command: [python, -m, serviceflow.db.seed]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+  api:
+    <<: *app
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/health/ready", timeout=2)']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    depends_on:
+      seed: {condition: service_completed_successfully}
+  shipping:
+    <<: *app
+    command: [uvicorn, 'serviceflow.simulators.shipping:create_app', --factory, --host, 127.0.0.1, --port, '8010', --no-access-log]
+    network_mode: service:api
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+  worker:
+    <<: *app
+    command: [python, -m, serviceflow.worker.jobs]
+    network_mode: service:api
+    restart: unless-stopped
+    depends_on:
+      api: {condition: service_healthy}
+      shipping: {condition: service_started}
+  web:
+    image: serviceflow-web:rehearsal
+    build:
+      context: ../..
+      dockerfile: ops/container/Dockerfile.web
+    ports: ['127.0.0.1:8180:8080']
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  database:
+  state:

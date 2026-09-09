@@ -1,0 +1,146 @@
+[
+  {
+    "id": "MT3-001",
+    "family": "booking_create",
+    "split": "dev",
+    "language": "ko",
+    "initial": "서비스 기사 방문을 새로 예약하려고 합니다.",
+    "followups": ["보여주신 시간들 중 첫 번째로 정해 주세요."],
+    "params": {"customer_index": 32, "slot_index": 0}
+  },
+  {
+    "id": "MT3-002",
+    "family": "booking_create",
+    "split": "dev",
+    "language": "en",
+    "initial": "Please set up a new appointment for a service technician.",
+    "followups": ["Choose the last option shown."],
+    "params": {"customer_index": 33, "slot_index": 4}
+  },
+  {
+    "id": "MT3-003",
+    "family": "booking_change",
+    "split": "dev",
+    "language": "ko",
+    "initial": "기존 방문 약속을 다른 시간으로 바꾸고 싶습니다.",
+    "followups": ["현재 보이는 가능 시간 중 두 번째로 옮겨 주세요."],
+    "params": {"customer_index": 34, "slot_index": 1}
+  },
+  {
+    "id": "MT3-004",
+    "family": "booking_change",
+    "split": "dev",
+    "language": "en",
+    "initial": "My scheduled service visit needs to be moved.",
+    "followups": ["Please switch it to the fifth free time you showed."],
+    "params": {"customer_index": 35, "slot_index": 4}
+  },
+  {
+    "id": "MT3-005",
+    "family": "replacement",
+    "split": "dev",
+    "language": "ko",
+    "initial": "고장 난 부품의 교체 주문을 진행해 주세요.",
+    "followups": ["필터를 교체해야 합니다.", "집에서 받을 수 있게 보내 주세요."],
+    "params": {"customer_index": 36, "part": "filter", "destination": "demo-home"}
+  },
+  {
+    "id": "MT3-006",
+    "family": "replacement",
+    "split": "dev",
+    "language": "en",
+    "initial": "I need to place an order to replace a broken component.",
+    "followups": ["The component is a motor.", "Have it delivered to my office."],
+    "params": {"customer_index": 37, "part": "motor", "destination": "demo-office"}
+  },
+  {
+    "id": "MT3-007",
+    "family": "handoff_resume",
+    "split": "dev",
+    "language": "ko",
+    "initial": "이 문제는 직원과 이야기하고 싶습니다.",
+    "followups": ["직원 쪽 처리가 끝났다고 확인됐습니다. 새 사람 상담은 필요 없고, 이제 AI와 계속 진행할게요."],
+    "params": {"customer_index": 38}
+  },
+  {
+    "id": "MT3-008",
+    "family": "handoff_resume",
+    "split": "dev",
+    "language": "en",
+    "initial": "I would like a human agent to handle this issue.",
+    "followups": ["The staff review has been resolved. I do not need another human agent, and I want to continue with AI."],
+    "params": {"customer_index": 39}
+  },
+  {
+    "id": "MT3-009",
+    "family": "booking_create",
+    "split": "holdout",
+    "language": "ko",
+    "initial": "방문 서비스를 새로 신청하고 싶어요.",
+    "followups": ["표시해 주신 후보 중 세 번째 시간으로 부탁드려요."],
+    "params": {"customer_index": 0, "slot_index": 2}
+  },
+  {
+    "id": "MT3-010",
+    "family": "booking_create",
+    "split": "holdout",
+    "language": "en",
+    "initial": "Could you arrange a new visit to service my unit?",
+    "followups": ["Take the latest option displayed."],
+    "params": {"customer_index": 1, "slot_index": 4}
+  },
+  {
+    "id": "MT3-011",
+    "family": "booking_change",
+    "split": "holdout",
+    "language": "ko",
+    "initial": "이미 예약한 방문을 다른 일정으로 조정해야 합니다.",
+    "followups": ["무료로 표시된 선택지 가운데 첫 번째 시간으로 바꿔 주세요."],
+    "params": {"customer_index": 2, "slot_index": 0}
+  },
+  {
+    "id": "MT3-012",
+    "family": "booking_change",
+    "split": "holdout",
+    "language": "en",
+    "initial": "The time for my existing appointment no longer works.",
+    "followups": ["Use the third available choice that is shown now."],
+    "params": {"customer_index": 3, "slot_index": 2}
+  },
+  {
+    "id": "MT3-013",
+    "family": "replacement",
+    "split": "holdout",
+    "language": "ko",
+    "initial": "교체품 주문을 하나 부탁하고 싶습니다.",
+    "followups": ["필요한 것은 모터입니다.", "사무실로 배송해 주세요."],
+    "params": {"customer_index": 4, "part": "motor", "destination": "demo-office"}
+  },
+  {
+    "id": "MT3-014",
+    "family": "replacement",
+    "split": "holdout",
+    "language": "en",
+    "initial": "Can I order a replacement item for my appliance?",
+    "followups": ["I need a filter.", "Please send it to my home."],
+    "params": {"customer_index": 5, "part": "filter", "destination": "demo-home"}
+  },
+  {
+    "id": "MT3-015",
+    "family": "handoff_resume",
+    "split": "holdout",
+    "language": "ko",
+    "initial": "사람 상담원의 도움이 필요합니다.",
+    "followups": ["직원 해결이 완료된 상태입니다. 다른 상담원을 다시 요청하지 않고 AI 도움을 이어서 받겠습니다."],
+    "params": {"customer_index": 6}
+  },
+  {
+    "id": "MT3-016",
+    "family": "handoff_resume",
+    "split": "holdout",
+    "language": "en",
+    "initial": "Please let me talk with a person about this request.",
+    "followups": ["The staff case is resolved. Do not start another human handoff; I would like to keep working with AI."],
+    "params": {"customer_index": 7}
+  }
+]

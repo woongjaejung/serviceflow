@@ -1,0 +1,66 @@
+# ServiceFlow
+
+A customer-service workflow demo where AI can propose a change, but the server controls what is allowed and the customer confirms what gets saved.
+
+![ServiceFlow customer workspace](docs/assets/customer-workspace.png)
+
+ServiceFlow connects conversations, service appointments, replacement requests and staff handoffs. It is a local portfolio project using synthetic customers and a shipping simulator. It does not connect to real customer systems or send real shipments.
+
+## Explore
+
+- [Recorded UI tour](docs/assets/serviceflow-tour.mp4) — a silent, captioned tour of the local customer workspace. It shows stored synthetic data, not a new model evaluation.
+- [Six-minute guided demo](docs/DEMO.md) — narration, workflow and verification points.
+- [Architecture](docs/ARCHITECTURE.md) — trust boundaries, confirmation, durable jobs and recovery.
+- [Local setup](docs/LOCAL_SETUP.md) — run the login experience with a fake model and no provider key.
+- [Evaluation](docs/EVALUATION.md) — fixed scenarios, multi-turn checks and honest measurement boundaries.
+
+## What it demonstrates
+
+| Capability | Behavior |
+| --- | --- |
+| Conversations | Ask for missing information, propose a booking or replacement, resume after staff assistance. |
+| Explicit confirmation | A proposal alone does not change a booking or reserve replacement inventory. |
+| Server authority | Ownership, policy, current state and confirmation are checked outside the model. |
+| Durable processing | Confirmed replacement jobs survive process restarts; ambiguous external outcomes remain distinct from success. |
+| Staff workflows | Separate customer and agent roles, organization-scoped handoffs and evaluation views. |
+| Practical UX | Responsive navigation, preserved drafts across menus, readable outcomes and jumps to the latest reply. |
+| Cost control | Persisted usage accounting, reservation of estimated cost and a configurable cumulative spending cap. |
+
+## Run locally
+
+Requirements: Docker with Compose, Python 3.13, uv and Node 24. Use the pinned dependency lockfiles.
+
+```bash
+uv sync --frozen
+npm --prefix apps/web ci
+cp .env.example .env
+
+docker compose -f ops/compose.yaml up -d --wait
+uv run alembic upgrade head
+uv run python -m serviceflow.db.seed
+mkdir -p evidence/evals evidence/multiturn
+```
+
+The sample defaults to a fake model. No API key is required. Continue with [local login setup](docs/LOCAL_SETUP.md) to use the customer navigation shown above. The optional [container rehearsal](ops/container/README.md) runs a separate synthetic-selector demo at port 8180.
+
+## Verify
+
+Start the test database using the Compose command above, then run:
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy src
+uv run pytest
+npm --prefix apps/web run lint
+npm --prefix apps/web run typecheck
+npm --prefix apps/web run build
+```
+
+Browser tests have different runtime requirements. [Local setup](docs/LOCAL_SETUP.md#browser-checks) explains the mock-only, database and login suites. GitHub Actions defines those checks; a workflow file is not a claim that a particular remote run passed.
+
+## Scope and publication
+
+This is a single-server local demonstration, not a deployed production platform. The identity provider is a local Keycloak realm; shipping is simulated; evaluation cases are fixed synthetic examples. Repeated cases are not independent customers or proof of general model quality.
+
+Only implementation, tests, sanitized parser fixtures and selected public documentation/media are included. Local environment files, account/session state, raw model traces, backups, internal progress notes and original execution reports are intentionally excluded. Parser fixtures are artificial test inputs, not benchmark evidence. [Publication policy](docs/PUBLICATION.md) describes the checks.

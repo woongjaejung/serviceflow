@@ -1,0 +1,128 @@
+name: ServiceFlow verification
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SERVICEFLOW_LLM_MODE: fake
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.8.0'
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/web/.node-version
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Check publication boundary
+        run: python ops/check_public_release.py --history
+      - name: Install locked dependencies
+        run: |
+          uv sync --frozen
+          npm --prefix apps/web ci
+          npm --prefix apps/web exec -- playwright install --with-deps chromium
+      - name: Start local PostgreSQL
+        run: docker compose -f ops/compose.yaml up -d --wait
+      - name: Python checks and real database tests
+        run: |
+          uv run --frozen ruff check .
+          uv run --frozen ruff format --check .
+          uv run --frozen mypy src
+          uv run --frozen pytest
+          uv run --frozen alembic upgrade head
+          uv run --frozen alembic check
+          uv run --frozen python -m serviceflow.db.seed
+      - name: Local load and cold restore smoke
+        run: |
+          uv run --frozen python ops/load_test.py --rate 10 --duration 2 --output evidence/s6-ci-load.json
+          uv run --frozen python ops/recovery.py drill --output evidence/s6-ci-recovery.json
+      - name: Fixed protocol evaluation smoke
+        run: uv run --frozen python -m evals.run --mode fake --split dev --case-ids S5-061,S5-062,S5-063,S5-064,S5-065 --repeats 1
+      - name: Frontend checks
+        run: |
+          npm --prefix apps/web run lint
+          npm --prefix apps/web run typecheck
+          npm --prefix apps/web run build
+      - name: Browser and actual DB restart verification
+        run: |
+          mkdir -p .local
+          uv run --frozen uvicorn serviceflow.simulators.shipping:create_app --factory --host 127.0.0.1 --port 8010 > .local/shipping.log 2>&1 &
+          uv run --frozen python -m serviceflow.worker.jobs > .local/worker.log 2>&1 &
+          .venv/bin/uvicorn serviceflow.api.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log > .local/api.log 2>&1 &
+          echo $! > .local/api.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/health/ready; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8000/health/ready
+          npm --prefix apps/web run test:e2e
+          uv run --frozen python ops/verify_persistence.py
+      - name: Real Keycloak login and staff handoff
+        run: |
+          kill "$(cat .local/api.pid)"
+          for attempt in $(seq 1 30); do
+            if ! kill -0 "$(cat .local/api.pid)" 2>/dev/null; then break; fi
+            sleep 1
+          done
+          docker compose -f ops/compose.oidc.yaml up -d
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8081/realms/serviceflow/.well-known/openid-configuration > /dev/null; then break; fi
+            sleep 2
+          done
+          curl --fail --silent http://127.0.0.1:8081/realms/serviceflow/.well-known/openid-configuration > /dev/null
+          uv run --frozen python ops/seed_s4_identity.py
+          SERVICEFLOW_SYNTHETIC_AUTH=false SERVICEFLOW_OIDC_ENABLED=true .venv/bin/uvicorn serviceflow.api.main:create_app --factory --host 127.0.0.1 --port 8000 --no-access-log > .local/oidc-api.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/health/ready > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8000/health/ready
+          npm --prefix apps/web run test:oidc
+      - name: Stop project services
+        if: always()
+        run: |
+          docker compose -f ops/compose.oidc.yaml down
+          docker compose -f ops/compose.yaml down
+
+  container-rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.8.0'
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/web/.node-version
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: |
+          uv sync --frozen
+          npm --prefix apps/web ci
+          npm --prefix apps/web exec -- playwright install --with-deps chromium
+      - name: Build and boot isolated fake-only deployment package
+        run: |
+          docker compose -f ops/container/compose.rehearsal.yaml build
+          docker compose -f ops/container/compose.rehearsal.yaml up -d --wait
+          uv run python ops/container/verify_rehearsal.py --restart --output evidence/container-ci.json
+          npm --prefix apps/web run test:container
+      - name: Stop isolated container services
+        if: always()
+        run: docker compose -f ops/container/compose.rehearsal.yaml down

@@ -1,0 +1,30 @@
+{
+	admin off
+	auto_https disable_redirects
+	skip_install_trust
+	log default {
+		format filter {
+			wrap json
+			fields {
+				request>uri delete
+				request>headers delete
+			}
+		}
+	}
+}
+
+https://localhost:8443 {
+	tls internal
+	request_body {
+		max_size 128KB
+	}
+	@backend path /api/* /health/*
+	handle @backend {
+		reverse_proxy host.docker.internal:8000
+	}
+	handle {
+		root * /srv/web
+		try_files {path} /index.html
+		file_server
+	}
+}

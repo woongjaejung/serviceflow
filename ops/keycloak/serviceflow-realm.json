@@ -1,0 +1,127 @@
+{
+  "realm": "serviceflow",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "bruteForceProtected": true,
+  "loginWithEmailAllowed": false,
+  "clients": [
+    {
+      "clientId": "serviceflow-web",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "http://127.0.0.1:5173/api/auth/callback"
+      ],
+      "webOrigins": [
+        "http://127.0.0.1:5173"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocol": "openid-connect"
+    }
+  ],
+  "users": [
+    {
+      "id": "6b96e205-03d4-5708-a7c1-0dc363882757",
+      "username": "customer-northstar",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Customer",
+      "lastName": "Northstar",
+      "email": "customer-northstar@example.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "serviceflow-local-only",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "6efc0a89-552a-57b8-a91f-3620194306a1",
+      "username": "agent-northstar",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Agent",
+      "lastName": "Northstar",
+      "email": "agent-northstar@example.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "serviceflow-local-only",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "9b13548c-6502-5acb-a7c3-181bbc671585",
+      "username": "agent2-northstar",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Agent2",
+      "lastName": "Northstar",
+      "email": "agent2-northstar@example.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "serviceflow-local-only",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "1252b6ee-5de1-53be-889b-0ef919c9a339",
+      "username": "customer-harbor",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Customer",
+      "lastName": "Harbor",
+      "email": "customer-harbor@example.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "serviceflow-local-only",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "194fdba2-980f-5bf8-92c1-75b17638ec88",
+      "username": "agent-harbor",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Agent",
+      "lastName": "Harbor",
+      "email": "agent-harbor@example.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "serviceflow-local-only",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "fe20589c-56a4-5fae-b168-12d19bdee09d",
+      "username": "agent2-harbor",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Agent2",
+      "lastName": "Harbor",
+      "email": "agent2-harbor@example.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "serviceflow-local-only",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}
