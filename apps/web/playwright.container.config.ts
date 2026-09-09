@@ -7,6 +7,6 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   reporter: 'list',
-  use: { baseURL: 'http://127.0.0.1:8180', trace: 'off' },
+  use: { baseURL: 'http://127.0.0.1:8180', trace: 'off', storageState: { cookies: [], origins: [{ origin: 'http://127.0.0.1:8180', localStorage: [{ name: 'serviceflow.locale', value: 'ko' }] }] } },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
 })

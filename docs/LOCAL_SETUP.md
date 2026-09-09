@@ -61,3 +61,7 @@ The full `test:e2e` suite requires a seeded local API with `SERVICEFLOW_SYNTHETI
 ## Evaluation directories
 
 Runtime reports are not distributed. Create the ignored `evidence/evals` and `evidence/multiturn` directories before opening the operations views. Empty reports are expected on a new installation. Generate reports using the commands in [Evaluation](EVALUATION.md); never copy parser fixtures into these directories.
+
+## Display language
+
+The app defaults to English, including when the browser prefers Korean. Choose **한국어** on the login page or in the workspace header for Korean. The selection is saved locally in this browser; blocked browser storage still allows switching for the current page. Switching does not reset drafts or confirmation state and makes no model requests. Customer messages, model replies and stored product names keep their original language. Dates retain the Asia/Seoul time zone.

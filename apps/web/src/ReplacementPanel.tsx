@@ -1,4 +1,5 @@
 import { apiFetch, type CustomerIdentity } from './session'
+import { localizeMessage, t, useLocale } from './i18n'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 type DemoAccount = { subject: string; token: string; tenant_id: string; customer_id: string; customer_name: string; tenant_name: string }
@@ -22,11 +23,11 @@ type ApiDetail = { detail?: { message?: string; code?: string } | string }
 
 const ACCOUNT_SESSION_KEY = 's3_replacement_selected_subject'
 const UNKNOWN_RESULT_TEXT = '외부 시스템의 최종 결과를 아직 확인하지 못했습니다. 재고는 계속 예약 상태로 유지됩니다.'
-const WRITE_UNCERTAIN_TEXT = '처리 결과를 아직 확인하지 못했습니다. 같은 제안 또는 확인 요청을 다시 보내면 중복 없이 저장된 상태를 확인합니다.'
+function writeUncertainText() { return t('처리 결과를 아직 확인하지 못했습니다. 같은 제안 또는 확인 요청을 다시 보내면 중복 없이 저장된 상태를 확인합니다.', 'The request result is not confirmed yet. Retry the same proposal or confirmation to retrieve the saved state without duplication.') }
 
 function errorMessage(error: unknown, write = false) {
   if (error instanceof Error) return error.message
-  return write ? '처리 결과를 확인하지 못했습니다. 같은 확인 요청을 다시 보내면 저장된 상태를 다시 확인합니다.' : '요청을 보내지 못했습니다.'
+  return write ? t('처리 결과를 확인하지 못했습니다. 같은 확인 요청을 다시 보내면 저장된 상태를 다시 확인합니다.', 'The request result could not be confirmed. Retry the same confirmation to check the saved state.') : t('요청을 보내지 못했습니다.', 'The request could not be sent.')
 }
 
 async function requestJson<T>(url: string, token?: string, init?: RequestInit, isWrite = false): Promise<T> {
@@ -37,7 +38,7 @@ async function requestJson<T>(url: string, token?: string, init?: RequestInit, i
   try {
     response = await apiFetch(url, { ...init, headers })
   } catch {
-    throw new Error(isWrite ? WRITE_UNCERTAIN_TEXT : '요청을 보내지 못했습니다. 네트워크 연결을 확인해 주세요.')
+    throw new Error(isWrite ? writeUncertainText() : t('요청을 보내지 못했습니다. 네트워크 연결을 확인해 주세요.', 'The request could not be sent. Check your network connection.'))
   }
   if (!response.ok) {
     let detail: ApiDetail | undefined
@@ -50,27 +51,25 @@ async function requestJson<T>(url: string, token?: string, init?: RequestInit, i
   try {
     return await response.json() as T
   } catch {
-    throw new Error(isWrite ? WRITE_UNCERTAIN_TEXT : '응답 형식을 읽지 못했습니다.')
+    throw new Error(isWrite ? writeUncertainText() : t('응답 형식을 읽지 못했습니다.', 'The response format could not be read.'))
   }
 }
 
 function statusLabel(status: ReplacementStatus) {
   const labels: Record<ReplacementStatus, string> = {
-    NEEDS_CONFIRMATION: '고객 확인 대기',
-    QUEUED: '접수 대기',
-    EXECUTING: '접수 진행 중',
-    UNKNOWN_EXTERNAL_RESULT: '접수 결과 확인 중',
-    SUCCEEDED: '모의 배송 접수 완료',
-    FAILED: '접수 거절',
-    NEEDS_HUMAN: '담당자 확인 필요',
+    NEEDS_CONFIRMATION: t('고객 확인 대기', 'Awaiting customer confirmation'),
+    QUEUED: t('접수 대기', 'Request queued'), EXECUTING: t('접수 진행 중', 'Request in progress'),
+    UNKNOWN_EXTERNAL_RESULT: t('접수 결과 확인 중', 'Checking request result'), SUCCEEDED: t('모의 배송 접수 완료', 'Demo delivery request completed'),
+    FAILED: t('접수 거절', 'Request rejected'), NEEDS_HUMAN: t('담당자 확인 필요', 'Staff review needed'),
   }
   return labels[status]
 }
 
-function partLabel(part: string) { return part === 'filter' ? '필터' : part === 'motor' ? '모터' : part || '부품 정보 없음' }
-function destinationLabel(destination: string | null) { return destination === 'demo-home' ? '데모 자택' : destination === 'demo-office' ? '데모 사무실' : '배송 정보 없음' }
+function partLabel(part: string) { return part === 'filter' ? t('필터', 'Filter') : part === 'motor' ? t('모터', 'Motor') : part || t('부품 정보 없음', 'No part information') }
+function destinationLabel(destination: string | null) { return destination === 'demo-home' ? t('데모 자택', 'Demo home') : destination === 'demo-office' ? t('데모 사무실', 'Demo office') : t('배송 정보 없음', 'No delivery information') }
 
 export default function ReplacementPanel({ identity }: { identity?: CustomerIdentity }) {
+  useLocale()
   const [accounts, setAccounts] = useState<DemoAccount[]>([])
   const [selectedAccountIndex, setSelectedAccountIndex] = useState('')
   const selectedAccount = useMemo(() => accounts[Number(selectedAccountIndex)] ?? null, [accounts, selectedAccountIndex])
@@ -124,7 +123,7 @@ export default function ReplacementPanel({ identity }: { identity?: CustomerIden
       })
       setAssetId((current) => nextAssets.some((asset) => asset.id === current) ? current : nextAssets[0]?.id ?? '')
     } catch (error) {
-      if (requestEpoch === epoch.current) setMessage(`상태를 불러오지 못했습니다: ${errorMessage(error)}`)
+      if (requestEpoch === epoch.current) setMessage(t(`상태를 불러오지 못했습니다: ${errorMessage(error)}`, `Could not load status: ${errorMessage(error)}`))
     } finally {
       if (requestEpoch === epoch.current) setLoading(false)
     }
@@ -139,7 +138,7 @@ export default function ReplacementPanel({ identity }: { identity?: CustomerIden
       const nextIndex = nextAccounts.findIndex((account) => account.subject === remembered)
       setSelectedAccountIndex(String(nextIndex >= 0 ? nextIndex : 0))
     }).catch((error) => {
-      if (!cancelled) setMessage(`계정 목록을 불러오지 못했습니다: ${errorMessage(error)}`)
+      if (!cancelled) setMessage(t(`계정 목록을 불러오지 못했습니다: ${errorMessage(error)}`, `Could not load the account list: ${errorMessage(error)}`))
     })
     return () => { cancelled = true }
   }, [identity])
@@ -176,7 +175,7 @@ export default function ReplacementPanel({ identity }: { identity?: CustomerIden
       }, true)
       if (requestEpoch !== epoch.current) return
       setAction(nextAction)
-      setMessage('선택한 제품·부품·장소를 확인한 뒤 확정해 주세요.')
+      setMessage(t('선택한 제품·부품·장소를 확인한 뒤 확정해 주세요.', 'Review the selected product, part, and location before confirming.'))
     } catch (error) {
       if (requestEpoch === epoch.current) setMessage(errorMessage(error, true))
     } finally {
@@ -197,7 +196,7 @@ export default function ReplacementPanel({ identity }: { identity?: CustomerIden
       if (requestEpoch !== epoch.current) return
       setAction(confirmed)
       await refresh(requestEpoch, selectedAccount)
-      if (confirmed.status === 'QUEUED') setMessage('교체 요청이 접수 대기열에 저장되었습니다. 완료된 교체가 아닙니다.')
+      if (confirmed.status === 'QUEUED') setMessage(t('교체 요청이 접수 대기열에 저장되었습니다. 완료된 교체가 아닙니다.', 'The replacement request was saved in the queue. It is not completed yet.'))
     } catch (error) {
       if (requestEpoch === epoch.current) setMessage(errorMessage(error, true))
     } finally {
@@ -209,65 +208,65 @@ export default function ReplacementPanel({ identity }: { identity?: CustomerIden
   const canConfirm = action?.status === 'NEEDS_CONFIRMATION' && action.confirmation !== null
   const busy = loading || proposing || confirming
   const actionStatusCopy = action?.status === 'NEEDS_CONFIRMATION'
-    ? '내용이 맞으면 고객이 직접 확정합니다.'
+    ? t('내용이 맞으면 고객이 직접 확정합니다.', 'The customer confirms when the details are correct.')
     : action?.status === 'QUEUED'
-      ? '완료된 교체가 아닙니다. 외부 접수 대기열에서 처리될 예정입니다.'
+      ? t('완료된 교체가 아닙니다. 외부 접수 대기열에서 처리될 예정입니다.', 'This replacement is not complete. It will be handled in the external request queue.')
       : action?.status === 'EXECUTING'
-        ? '외부 접수 결과를 확인하고 있습니다.'
+        ? t('외부 접수 결과를 확인하고 있습니다.', 'Checking the external request result.')
         : action?.status === 'UNKNOWN_EXTERNAL_RESULT'
           ? UNKNOWN_RESULT_TEXT
           : action?.status === 'SUCCEEDED'
-            ? '외부 접수가 완료되었습니다.'
+            ? t('외부 접수가 완료되었습니다.', 'The external request was completed.')
             : action?.status === 'FAILED'
-              ? '외부 접수가 명확히 거절되었습니다. 최신 재고 상태를 확인해 주세요.'
+              ? t('외부 접수가 명확히 거절되었습니다. 최신 재고 상태를 확인해 주세요.', 'The external request was rejected. Check the latest inventory status.')
               : action?.status === 'NEEDS_HUMAN'
-                ? '자동 확인 횟수를 모두 사용했습니다. 담당자 확인이 필요합니다.'
+                ? t('자동 확인 횟수를 모두 사용했습니다. 담당자 확인이 필요합니다.', 'All automatic checks have been used. Staff review is needed.')
                 : null
 
   return (
     <main className="shell booking-panel replacement-panel">
       <header className="masthead">
-        <a className="wordmark" href="#replacement-top" aria-label="ServiceFlow 부품 교체 화면">SF</a>
-        <div className="title-block" id="replacement-top"><p className="eyebrow">PARTS & CARE</p><h1>부품 교체</h1></div>
-        <span className="phase">부품 접수 관리</span>
+        <a className="wordmark" href="#replacement-top" aria-label={t('ServiceFlow 부품 교체 화면', 'ServiceFlow part replacement')}>SF</a>
+        <div className="title-block" id="replacement-top"><p className="eyebrow">{t('부품 관리', 'PARTS & CARE')}</p><h1>{t('부품 교체', 'Part replacement')}</h1></div>
+        <span className="phase">{t('부품 접수 관리', 'Part request management')}</span>
       </header>
-      <section className="intro"><p className="section-label">오래 쓰는 즐거움</p><h2>필요한 부품을 찾고,<br />교체 접수를 확인하세요.</h2><p className="lede">제품과 부품, 배송 장소를 선택해 주세요. 내용을 확정하면 접수가 시작됩니다. 데모 환경으로 실제 배송은 이루어지지 않습니다.</p></section>
+      <section className="intro"><p className="section-label">{t('오래 쓰는 즐거움', 'Care that lasts')}</p><h2>{t('필요한 부품을 찾고,', 'Find the part you need,')}<br />{t('교체 접수를 확인하세요.', 'then review the replacement request.')}</h2><p className="lede">{t('제품과 부품, 배송 장소를 선택해 주세요. 내용을 확정하면 접수가 시작됩니다. 데모 환경으로 실제 배송은 이루어지지 않습니다.', 'Choose a product, part, and delivery address. The request starts after confirmation. No real delivery occurs in this demo environment.')}</p></section>
       <section className="status-strip">
-        <div className={`signal ${selectedAccount ? 'ok' : ''}`}><span className="signal-dot" aria-hidden="true" /><div><small>교체 계정</small><strong>{selectedAccount ? selectedAccount.customer_name : '선택 필요'}</strong></div></div>
-        <div className="signal"><span className="signal-dot" aria-hidden="true" /><div><small>교체 기록</small><strong>{loading ? '갱신 중' : `${replacements.length}건`}</strong></div></div>
-        <button className="text-button" type="button" onClick={() => void refresh()} disabled={!selectedAccount || busy}>교체 상태 새로고침</button>
+        <div className={`signal ${selectedAccount ? 'ok' : ''}`}><span className="signal-dot" aria-hidden="true" /><div><small>{t('교체 계정', 'Replacement account')}</small><strong>{selectedAccount ? selectedAccount.customer_name : t('선택 필요', 'Selection required')}</strong></div></div>
+        <div className="signal"><span className="signal-dot" aria-hidden="true" /><div><small>{t('교체 기록', 'Replacement records')}</small><strong>{loading ? t('갱신 중', 'Refreshing') : `${replacements.length}${t('건', '')}`}</strong></div></div>
+        <button className="text-button" type="button" onClick={() => void refresh()} disabled={!selectedAccount || busy}>{t('교체 상태 새로고침', 'Refresh replacement status')}</button>
       </section>
       <div className="workbench">
         <section className="record-panel" aria-labelledby="replacement-form-title">
-          <div className="panel-heading"><p className="section-label">REPLACEMENT REQUEST</p><h2 id="replacement-form-title">부품 교체 신청</h2></div>
+          <div className="panel-heading"><p className="section-label">{t('교체 요청', 'REPLACEMENT REQUEST')}</p><h2 id="replacement-form-title">{t('부품 교체 신청', 'Request part replacement')}</h2></div>
           {!identity && <>
-          <label htmlFor="replacement-account">실습 계정</label>
-          <select id="replacement-account" aria-label="교체용 합성 계정 선택" value={selectedAccountIndex} onChange={(event) => handleAccountChange(event.target.value)} disabled={!!identity || proposing || confirming}>
-            {accounts.length === 0 ? <option value="">계정 없음</option> : accounts.map((account, index) => <option value={String(index)} key={account.subject}>{account.tenant_name} / {account.customer_name}</option>)}
+          <label htmlFor="replacement-account">{t('실습 계정', 'Practice account')}</label>
+          <select id="replacement-account" aria-label={t('교체용 합성 계정 선택', 'Select synthetic replacement account')} value={selectedAccountIndex} onChange={(event) => handleAccountChange(event.target.value)} disabled={!!identity || proposing || confirming}>
+            {accounts.length === 0 ? <option value="">{t('계정 없음', 'No accounts')}</option> : accounts.map((account, index) => <option value={String(index)} key={account.subject}>{account.tenant_name} / {account.customer_name}</option>)}
           </select>
           </>}
-          <label htmlFor="replacement-asset">제품</label>
-          <select id="replacement-asset" aria-label="교체 제품" value={assetId} onChange={(event) => { setAssetId(event.target.value); invalidateDraft() }} disabled={!selectedAccount || busy || assets.length === 0}>
-            {assets.length === 0 ? <option value="">제품 없음</option> : assets.map((asset) => <option value={asset.id} key={asset.id}>{asset.name}</option>)}
+          <label htmlFor="replacement-asset">{t('제품', 'Product')}</label>
+          <select id="replacement-asset" aria-label={t('교체 제품', 'Replacement product')} value={assetId} onChange={(event) => { setAssetId(event.target.value); invalidateDraft() }} disabled={!selectedAccount || busy || assets.length === 0}>
+            {assets.length === 0 ? <option value="">{t('제품 없음', 'No products')}</option> : assets.map((asset) => <option value={asset.id} key={asset.id}>{asset.name}</option>)}
           </select>
-          <label htmlFor="replacement-part">부품</label>
-          <select id="replacement-part" aria-label="교체 부품" value={part} onChange={(event) => { setPart(event.target.value as Part); invalidateDraft() }} disabled={!selectedAccount || busy}>
-            <option value="filter">필터</option><option value="motor">모터</option>
+          <label htmlFor="replacement-part">{t('부품', 'Part')}</label>
+          <select id="replacement-part" aria-label={t('교체 부품', 'Replacement part')} value={part} onChange={(event) => { setPart(event.target.value as Part); invalidateDraft() }} disabled={!selectedAccount || busy}>
+            <option value="filter">{t('필터', 'Filter')}</option><option value="motor">{t('모터', 'Motor')}</option>
           </select>
-          <label htmlFor="replacement-destination">배송 장소</label>
-          <select id="replacement-destination" aria-label="교체 배송 장소" value={destination} onChange={(event) => { setDestination(event.target.value as Destination); invalidateDraft() }} disabled={!selectedAccount || busy}>
-            <option value="demo-home">데모 자택</option><option value="demo-office">데모 사무실</option>
+          <label htmlFor="replacement-destination">{t('배송 장소', 'Delivery address')}</label>
+          <select id="replacement-destination" aria-label={t('교체 배송 장소', 'Replacement delivery address')} value={destination} onChange={(event) => { setDestination(event.target.value as Destination); invalidateDraft() }} disabled={!selectedAccount || busy}>
+            <option value="demo-home">{t('데모 자택', 'Demo home')}</option><option value="demo-office">{t('데모 사무실', 'Demo office')}</option>
           </select>
-          <div className="form-footer"><span className={!assetId ? 'invalid' : ''}>{currentAsset ? `${currentAsset.name} / ${partLabel(part)} / ${destinationLabel(destination)}` : '제품 선택 필요'}</span><button className="save-button" type="button" onClick={() => void handlePropose()} disabled={!selectedAccount || !assetId || busy}>{proposing ? '제안 생성 중…' : '교체 제안 만들기'}</button></div>
-          {message && <p className="message" role="status">{message}</p>}
+          <div className="form-footer"><span className={!assetId ? 'invalid' : ''}>{currentAsset ? `${currentAsset.name} / ${partLabel(part)} / ${destinationLabel(destination)}` : t('제품 선택 필요', 'Product selection required')}</span><button className="save-button" type="button" onClick={() => void handlePropose()} disabled={!selectedAccount || !assetId || busy}>{proposing ? t('제안 생성 중…', 'Creating proposal…') : t('교체 제안 만들기', 'Create replacement proposal')}</button></div>
+          {message && <p className="message" role="status">{localizeMessage(message)}</p>}
         </section>
         <section className="records-panel" aria-labelledby="inventory-title">
-          <div className="panel-heading"><p className="section-label">현재 부품 현황</p><h2 id="inventory-title">사용 가능한 부품</h2></div>
-          <ul className="record-list" aria-label="부품 재고 목록">{inventory.map((row) => <li key={row.part}><p>{partLabel(row.part)}: 사용 가능 {row.available}개</p><small>예약 재고 {row.reserved}개</small></li>)}</ul>
+          <div className="panel-heading"><p className="section-label">{t('현재 부품 현황', 'Current part inventory')}</p><h2 id="inventory-title">{t('사용 가능한 부품', 'Available parts')}</h2></div>
+          <ul className="record-list" aria-label={t('부품 재고 목록', 'Part inventory list')}>{inventory.map((row) => <li key={row.part}><p>{partLabel(row.part)}: {t('사용 가능', 'Available')} {row.available}{t('개', '')}</p><small>{t('예약 재고', 'Reserved inventory')} {row.reserved}{t('개', '')}</small></li>)}</ul>
         </section>
       </div>
-      {action && <section className="architecture" aria-labelledby="replacement-confirm-title"><div><p className="section-label">신청 전 확인</p><h2 id="replacement-confirm-title">교체 내용 확인</h2></div><div className="flow-list"><ul><li><strong>{statusLabel(action.status)}</strong><p>제품 {assets.find((asset) => asset.id === action.payload.asset_id)?.name ?? action.payload.asset_id} / 부품 {partLabel(action.payload.part)} / 장소 {destinationLabel(action.payload.destination)}</p><p>{actionStatusCopy}</p>{action.result?.external_id && <p>외부 접수 번호: {action.result.external_id}</p>}{canConfirm && <button className="save-button" type="button" onClick={() => void handleConfirm()} disabled={confirming}>{confirming ? '확정 중…' : '교체 확정'}</button>}</li></ul></div></section>}
-      <section className="records-panel" aria-labelledby="replacement-list-title"><div className="panel-heading row-heading"><div><p className="section-label">저장된 교체</p><h2 id="replacement-list-title">교체 상태 목록</h2></div></div>{replacements.length === 0 ? <p className="state-copy">아직 확정된 교체 요청이 없습니다.</p> : <ul className="record-list" aria-label="교체 상태 목록">{replacements.map((replacement) => <li key={replacement.id}><p>{replacement.asset_name} / {partLabel(replacement.part)} / {destinationLabel(replacement.destination)}</p><small>{statusLabel(replacement.status)} · 예약 재고 유지 여부는 위 재고에서 확인하세요.</small>{replacement.external_id && <small>외부 접수 번호: {replacement.external_id}</small>}{replacement.status === 'UNKNOWN_EXTERNAL_RESULT' && <small>{UNKNOWN_RESULT_TEXT}</small>}{replacement.last_error && <small>최근 확인: {replacement.last_error}</small>}</li>)}</ul>}</section>
+      {action && <section className="architecture" aria-labelledby="replacement-confirm-title"><div><p className="section-label">{t('신청 전 확인', 'Review before request')}</p><h2 id="replacement-confirm-title">{t('교체 내용 확인', 'Review replacement details')}</h2></div><div className="flow-list"><ul><li><strong>{statusLabel(action.status)}</strong><p>{t('제품', 'Product')} {assets.find((asset) => asset.id === action.payload.asset_id)?.name ?? action.payload.asset_id} / {t('부품', 'Part')} {partLabel(action.payload.part)} / {t('장소', 'Location')} {destinationLabel(action.payload.destination)}</p><p>{actionStatusCopy}</p>{action.result?.external_id && <p>{t('외부 접수 번호:', 'External request number:')} {action.result.external_id}</p>}{canConfirm && <button className="save-button" type="button" onClick={() => void handleConfirm()} disabled={confirming}>{confirming ? t('확정 중…', 'Confirming…') : t('교체 확정', 'Confirm replacement')}</button>}</li></ul></div></section>}
+      <section className="records-panel" aria-labelledby="replacement-list-title"><div className="panel-heading row-heading"><div><p className="section-label">{t('저장된 교체', 'Saved replacements')}</p><h2 id="replacement-list-title">{t('교체 상태 목록', 'Replacement status list')}</h2></div></div>{replacements.length === 0 ? <p className="state-copy">{t('아직 확정된 교체 요청이 없습니다.', 'There are no confirmed replacement requests yet.')}</p> : <ul className="record-list" aria-label={t('교체 상태 목록', 'Replacement status list')}>{replacements.map((replacement) => <li key={replacement.id}><p>{replacement.asset_name} / {partLabel(replacement.part)} / {destinationLabel(replacement.destination)}</p><small>{statusLabel(replacement.status)} · {t('예약 재고 유지 여부는 위 재고에서 확인하세요.', 'Check reserved inventory above.')}</small>{replacement.external_id && <small>{t('외부 접수 번호:', 'External request number:')} {replacement.external_id}</small>}{replacement.status === 'UNKNOWN_EXTERNAL_RESULT' && <small>{t(UNKNOWN_RESULT_TEXT, 'The final result from the external system is not available yet. Inventory remains reserved.')}</small>}{replacement.last_error && <small>{t('최근 확인:', 'Latest check:')} {replacement.last_error}</small>}</li>)}</ul>}</section>
     </main>
   )
 }

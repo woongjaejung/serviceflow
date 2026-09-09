@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 async function login(page: Page, name: string) {
   await page.goto('/')
+  await page.getByRole('button', { name: '한국어', exact: true }).click()
   await page.getByRole('link', { name: '로그인', exact: true }).click()
   await expect(page).toHaveURL(/127\.0\.0\.1:8081/)
   await page.locator('#username').fill(name)

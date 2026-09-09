@@ -58,6 +58,12 @@ test('replacement approval reserves stock only on confirmation and remains queue
   expect(proposalCalls).toBe(1)
   expect(confirmCalls).toBe(0)
   await expect(page.getByLabel('부품 재고 목록').getByText('예약 재고 0개').first()).toBeVisible()
+  await page.getByRole('button', { name: 'English', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Confirm replacement', exact: true })).toBeEnabled()
+  await expect(page.getByLabel('Replacement product', { exact: true })).toHaveValue('asset-a')
+  expect(proposalCalls).toBe(1)
+  expect(confirmCalls).toBe(0)
+  await page.getByRole('button', { name: '한국어', exact: true }).click()
 
   await page.getByRole('button', { name: '교체 확정' }).click()
   expect(confirmCalls).toBe(1)

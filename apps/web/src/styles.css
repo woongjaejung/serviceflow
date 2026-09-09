@@ -228,8 +228,8 @@ footer { margin-top: 32px; padding-top: 22px; color: var(--muted); border-top: 1
 .ops-table-wrap th, .ops-table-wrap td { padding: .85rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .ops-table-wrap th { background: #eaf0e2; color: #4f6545; font-weight: 500; }
 .operations-panel select { display: block; max-width: 100%; margin-top: .5rem; padding: .7rem; }
-.operations-panel nav[aria-label='평가 유형'] { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
-.operations-panel nav[aria-label='평가 유형'] button[aria-pressed=true] { background: var(--ink); color: white; font-weight: 600; }
+.operations-panel nav.evaluation-tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2rem; }
+.operations-panel nav.evaluation-tabs button[aria-pressed=true] { background: var(--ink); color: white; font-weight: 600; }
 .operations-panel .evidence-hash { overflow-wrap: anywhere; }
 @keyframes gentle-entry { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .workspace-main > div:not([hidden]) > .shell, .login-card, .login-copy { animation: gentle-entry .4s ease both; }
@@ -263,3 +263,15 @@ footer { margin-top: 32px; padding-top: 22px; color: var(--muted); border-top: 1
 .confirmation-card > p { font-size: .83rem; }
 @media (max-width: 1180px) { .conversation-aside { display: block; } .conversation-history { margin-bottom: 20px; } .conversation-history .record-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-height: 210px; } }
 @media (max-width: 600px) { .conversation-hero { padding: 25px 0 15px; } .conversation-hero h2 { font-size: 1.7rem; } .conversation-history .record-list { grid-template-columns: 1fr; } }
+
+/* Language selection remains available before and after sign-in. */
+.language-switcher { display: inline-flex; align-items: center; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: #fff; flex-shrink: 0; }
+.language-switcher button { width: auto; min-height: 36px; padding: 7px 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: .75rem; cursor: pointer; }
+.language-switcher button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.language-switcher button:focus-visible { outline: 3px solid #789b4a; outline-offset: 3px; }
+.login-entry > .language-switcher { align-self: flex-end; margin-bottom: 32px; }
+.topbar-tools { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.demo-language-bar { display: flex; justify-content: flex-end; padding: 16px 24px; }
+.workspace-topbar { flex-wrap: wrap; gap: 12px; }
+html[lang=en] .login-copy h1 { font-size: clamp(2.5rem, 4.3vw, 4.5rem); }
+@media (max-width: 600px) { .topbar-tools { gap: 8px; } .topbar-tools .environment-badge { display: none; } .language-switcher button { min-height: 40px; padding: 8px 11px; } .login-entry > .language-switcher { margin-bottom: 25px; } html[lang=en] .login-copy h1 { font-size: 2.6rem; } }

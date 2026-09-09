@@ -1,6 +1,6 @@
 # Six-minute guided demo
 
-The [recorded UI tour](assets/serviceflow-tour.mp4) is a shorter silent overview of stored synthetic data with captions. The script below is for a live six-minute presentation. It is a guide, not a claim that each operation was newly executed in the recorded clip.
+The [recorded UI tour](assets/serviceflow-tour.mp4) is a shorter silent overview of stored synthetic data with captions. The recording uses the Korean interface from before the language switch was added. The current app starts in English and supports Korean from the header. The script below is for a live six-minute presentation. It is a guide, not a claim that each operation was newly executed in the recorded clip.
 
 | Time | Show | Explain |
 | --- | --- | --- |

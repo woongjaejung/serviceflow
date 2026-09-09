@@ -1,4 +1,5 @@
 import { apiFetch, type CustomerIdentity } from './session'
+import { getLocale, localizeMessage, t, useLocale } from './i18n'
 import { type FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 type ApiDetail = { code?: string; message?: string } | string
@@ -46,7 +47,7 @@ type RequestOptions = {
   timeoutMs?: number
 }
 
-const POLL_TEXT = '처리 결과를 확인하지 못했습니다. 상태를 다시 조회해 주세요.'
+function pollText() { return t('처리 결과를 확인하지 못했습니다. 상태를 다시 조회해 주세요.', 'The request result could not be confirmed. Check the status again.') }
 const NO_TOKEN_TEXT = '계정을 먼저 선택해 주세요.'
 const ACCOUNT_SESSION_KEY = 's1_booking_selected_subject'
 
@@ -62,7 +63,7 @@ class RequestError extends Error {
 function normalizeTime(value: string) {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return value
-  return new Intl.DateTimeFormat('ko-KR', {
+  return new Intl.DateTimeFormat(getLocale() === 'ko' ? 'ko-KR' : 'en-US', {
     dateStyle: 'medium',
     timeStyle: 'short',
     timeZone: 'Asia/Seoul',
@@ -70,12 +71,12 @@ function normalizeTime(value: string) {
 }
 
 function parseDetail(detail: ApiDetail | undefined): string {
-  if (detail === undefined) return '요청 처리 중 오류가 발생했습니다.'
+  if (detail === undefined) return t('요청 처리 중 오류가 발생했습니다.', 'An error occurred while processing the request.')
   if (typeof detail === 'string') return detail
-  if (detail.code === 'booking_conflict') return '이미 예약된 제품이거나 다른 예약이 있는 시간입니다. 기존 예약을 변경하거나 다른 시간을 선택해 주세요.'
+  if (detail.code === 'booking_conflict') return t('이미 예약된 제품이거나 다른 예약이 있는 시간입니다. 기존 예약을 변경하거나 다른 시간을 선택해 주세요.', 'This product is already booked or the selected time has another booking. Change an existing booking or select a different time.')
   if (typeof detail.message === 'string' && detail.message.length > 0) return detail.message
   if (typeof detail.code === 'string' && detail.code.length > 0) return detail.code
-  return '요청 처리 중 오류가 발생했습니다.'
+  return t('요청 처리 중 오류가 발생했습니다.', 'An error occurred while processing the request.')
 }
 
 async function readErrorMessage(response: Response): Promise<string> {
@@ -98,17 +99,17 @@ async function readErrorMessage(response: Response): Promise<string> {
 function withRequestError(isWrite: boolean | undefined, error: unknown): string {
   if (error instanceof RequestError) {
     if (isWrite && (error.code === 'network' || error.code === 'timeout' || error.code === 'parse')) {
-      return POLL_TEXT
+      return pollText()
     }
     return error.userMessage
   }
   if (error instanceof TypeError) {
-    return isWrite ? POLL_TEXT : '요청을 보내지 못했습니다.'
+    return isWrite ? pollText() : t('요청을 보내지 못했습니다.', 'The request could not be sent.')
   }
   if (error instanceof Error) {
     return error.message
   }
-  return isWrite ? POLL_TEXT : '알 수 없는 오류가 발생했습니다.'
+  return isWrite ? pollText() : t('알 수 없는 오류가 발생했습니다.', 'An unknown error occurred.')
 }
 
 async function requestJson<T>(url: string, token: string | undefined, init?: RequestInit, options?: RequestOptions): Promise<T> {
@@ -134,7 +135,7 @@ async function requestJson<T>(url: string, token: string | undefined, init?: Req
     try {
       return (await response.json()) as T
     } catch {
-      throw new RequestError('parse', '응답 형식을 읽지 못했습니다.')
+      throw new RequestError('parse', t('응답 형식을 읽지 못했습니다.', 'The response format could not be read.'))
     }
   } catch (error) {
     if (error instanceof RequestError) {
@@ -143,20 +144,21 @@ async function requestJson<T>(url: string, token: string | undefined, init?: Req
 
     if (error instanceof DOMException && error.name === 'AbortError') {
       throw new RequestError('timeout', options?.isWrite
-        ? POLL_TEXT
-        : '요청이 처리되지 않아 시간 초과했습니다. 잠시 후 다시 시도해 주세요.')
+        ? pollText()
+        : t('요청이 처리되지 않아 시간 초과했습니다. 잠시 후 다시 시도해 주세요.', 'The request timed out. Please try again shortly.'))
     }
 
     throw new RequestError(
       'network',
       options?.isWrite
-        ? POLL_TEXT
-        : '요청을 보내지 못했습니다. 네트워크 연결을 확인해 주세요.',
+        ? pollText()
+        : t('요청을 보내지 못했습니다. 네트워크 연결을 확인해 주세요.', 'The request could not be sent. Check your network connection.'),
     )
   }
 }
 
 export default function BookingPanel({ identity }: { identity?: CustomerIdentity }) {
+  useLocale()
   const [accounts, setAccounts] = useState<DemoAccount[]>([])
   const [accountsLoading, setAccountsLoading] = useState(false)
   const [selectedAccountIndex, setSelectedAccountIndex] = useState('')
@@ -217,7 +219,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
       }
     } catch (error) {
       if (epoch !== requestEpoch.current) return
-      setMessage(`계정 목록을 불러오지 못했습니다: ${withRequestError(false, error)}`)
+      setMessage(t(`계정 목록을 불러오지 못했습니다: ${withRequestError(false, error)}`, `Could not load the account list: ${withRequestError(false, error)}`))
       setAccounts([])
       setSelectedAccountIndex('')
     } finally {
@@ -237,7 +239,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
       setManageSlotId('')
     } catch (error) {
       if (epoch !== requestEpoch.current) return
-      setMessage(`자산을 불러오지 못했습니다: ${withRequestError(false, error)}`)
+      setMessage(t(`자산을 불러오지 못했습니다: ${withRequestError(false, error)}`, `Could not load products: ${withRequestError(false, error)}`))
       setAssets([])
       setAssetId('')
     }
@@ -253,7 +255,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
       return true
     } catch (error) {
       if (epoch !== requestEpoch.current) return
-      setMessage(`방문 시간을 불러오지 못했습니다: ${withRequestError(false, error)}`)
+      setMessage(t(`방문 시간을 불러오지 못했습니다: ${withRequestError(false, error)}`, `Could not load visit times: ${withRequestError(false, error)}`))
       setSlots([])
       setSlotId('')
       return false
@@ -276,7 +278,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
       return true
     } catch (error) {
       if (epoch !== requestEpoch.current) return
-      setMessage(`예약을 불러오지 못했습니다: ${withRequestError(false, error)}`)
+      setMessage(t(`예약을 불러오지 못했습니다: ${withRequestError(false, error)}`, `Could not load bookings: ${withRequestError(false, error)}`))
       setBookings([])
       setManagedBookingId('')
       setManageSlotId('')
@@ -286,7 +288,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
 
   const reloadAll = useCallback(async () => {
     if (!token || !selectedSubject) {
-      setMessage(tokenMissingMessage)
+      setMessage(tokenMissingMessage ? t(tokenMissingMessage, 'Please select an account first.') : null)
       return
     }
 
@@ -302,7 +304,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
       ])
     } catch (error) {
       if (epoch !== requestEpoch.current) return
-      setMessage(`데이터를 불러오지 못했습니다: ${withRequestError(false, error)}`)
+      setMessage(t(`데이터를 불러오지 못했습니다: ${withRequestError(false, error)}`, `Could not load data: ${withRequestError(false, error)}`))
     } finally {
       if (epoch === requestEpoch.current) {
         setDataLoading(false)
@@ -340,7 +342,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
     if (!id) return null
     const booking = bookings.find((item) => item.id === id)
     if (!booking) return null
-    return `${booking.asset_name ?? '제품'} · ${booking.starts_at ? normalizeTime(booking.starts_at) : '방문 시간 확인 필요'} · ${booking.status === 'ACTIVE' ? '예약됨' : '취소됨'}`
+    return `${booking.asset_name ?? t('제품', 'Product')} · ${booking.starts_at ? normalizeTime(booking.starts_at) : t('방문 시간 확인 필요', 'Visit time needs review')} · ${booking.status === 'ACTIVE' ? t('예약됨', 'Booked') : t('취소됨', 'Cancelled')}`
   }, [bookings])
 
   const findAssetLabel = useCallback((booking: { asset_id: string; asset_name?: string } | Booking) => {
@@ -348,7 +350,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
   }, [assets])
 
   const findSlotLabel = useCallback((id: string | undefined, fallbackStartsAt?: string) => {
-    if (!id && !fallbackStartsAt) return '선택 없음'
+    if (!id && !fallbackStartsAt) return t('선택 없음', 'No selection')
     const matchingSlot = slots.find((slot) => slot.id === id)
     if (matchingSlot?.starts_at) {
       return normalizeTime(matchingSlot.starts_at)
@@ -379,7 +381,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
         { isWrite: true, timeoutMs: 15000 },
       )
       setActionCard(action)
-      setMessage('선택한 내용을 확인한 뒤 예약 확정을 눌러 주세요.')
+      setMessage(t('선택한 내용을 확인한 뒤 예약 확정을 눌러 주세요.', 'Review the selected details, then confirm the booking.'))
     } catch (error) {
       setMessage(withRequestError(true, error))
     } finally {
@@ -416,7 +418,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
         { isWrite: true, timeoutMs: 15000 },
       )
       setActionCard(action)
-      setMessage(`${actionKind === 'BOOKING_CHANGE' ? '변경' : '취소'} 제안이 생성되었습니다. 예약 확인에서 확정해 주세요.`)
+      setMessage(actionKind === 'BOOKING_CHANGE' ? t('변경 제안이 생성되었습니다. 예약 확인에서 확정해 주세요.', 'A change proposal was created. Confirm it in booking review.') : t('취소 제안이 생성되었습니다. 예약 확인에서 확정해 주세요.', 'A cancellation proposal was created. Confirm it in booking review.'))
     } catch (error) {
       setMessage(withRequestError(true, error))
     } finally {
@@ -449,10 +451,10 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
           fetchSlots(epoch, token, selectedSubject),
         ])
         setMessage(refreshed.every(Boolean)
-          ? '요청이 확정되었고 예약 목록 및 방문 시간 목록을 갱신했습니다.'
-          : '예약은 확정되었지만 최신 목록을 불러오지 못했습니다. 데이터를 다시 불러와 주세요.')
+          ? t('요청이 확정되었고 예약 목록 및 방문 시간 목록을 갱신했습니다.', 'The request was confirmed and booking and visit-time lists were refreshed.')
+          : t('예약은 확정되었지만 최신 목록을 불러오지 못했습니다. 데이터를 다시 불러와 주세요.', 'The booking was confirmed, but the latest lists could not load. Reload the data.'))
       } else {
-        setMessage('요청이 접수되었습니다. 상태를 다시 조회해 주세요.')
+        setMessage(t('요청이 접수되었습니다. 상태를 다시 조회해 주세요.', 'The request was received. Check the status again.'))
       }
     } catch (error) {
       setMessage(withRequestError(true, error))
@@ -483,23 +485,23 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
     }
   }, [selectedAccount])
 
-  const activeActionSummary = useMemo(() => {
+  const activeActionSummary = (() => {
     if (!actionCard) return null
 
     const managedBooking = actionCard.payload.booking_id ? findBookingLabel(actionCard.payload.booking_id) : null
     const bookingSnapshot = bookings.find((item) => item.id === actionCard.payload.booking_id)
     const assetName = actionCard.payload.asset_id
       ? findAssetLabel({ asset_id: actionCard.payload.asset_id, asset_name: bookingSnapshot?.asset_name })
-      : '선택 없음'
+      : t('선택 없음', 'No selection')
     const snapshotTime = actionCard.payload.slot_starts_at ?? bookingSnapshot?.starts_at
     const slotName = snapshotTime ? normalizeTime(snapshotTime) : findSlotLabel(actionCard.payload.slot_id ?? undefined)
     const actionResult = actionCard.result
-      ? `결과 ${actionCard.result.status} (예약 ${actionCard.result.booking_id.slice(0, 8)}..., 방문시간 ${findSlotLabel(actionCard.result.slot_id, snapshotTime)})`
+      ? t(`결과 ${actionCard.result.status} (예약 ${actionCard.result.booking_id.slice(0, 8)}..., 방문시간 ${findSlotLabel(actionCard.result.slot_id, snapshotTime)})`, `Result ${actionCard.result.status} (booking ${actionCard.result.booking_id.slice(0, 8)}..., visit time ${findSlotLabel(actionCard.result.slot_id, snapshotTime)})`)
       : null
 
     return {
-      kind: actionCard.kind === 'BOOKING_CREATE' ? '예약 제안' : actionCard.kind === 'BOOKING_CHANGE' ? '예약 변경 제안' : '예약 취소 제안',
-      labels: [managedBooking ? `예약 ${managedBooking}` : null, `제품 ${assetName}`, `방문 시간 ${slotName}`].filter(Boolean).join(' / '),
+      kind: actionCard.kind === 'BOOKING_CREATE' ? t('예약 제안', 'Booking proposal') : actionCard.kind === 'BOOKING_CHANGE' ? t('예약 변경 제안', 'Booking change proposal') : t('예약 취소 제안', 'Booking cancellation proposal'),
+      labels: [managedBooking ? `${t('예약', 'Booking')} ${managedBooking}` : null, `${t('제품', 'Product')} ${assetName}`, `${t('방문 시간', 'Visit time')} ${slotName}`].filter(Boolean).join(' / '),
       result: actionResult,
       expiresAt: actionCard.confirmation?.expires_at ?? null,
       status: actionCard.status,
@@ -507,25 +509,25 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
       policyVersion: actionCard.policy_version ?? null,
       actionId: actionCard.id,
     }
-  }, [actionCard, bookings, findAssetLabel, findBookingLabel, findSlotLabel])
+  })()
 
   return (
     <main className="shell booking-panel">
       <header className="masthead">
-        <a className="wordmark" href="#top" aria-label="ServiceFlow 예약 화면">SF</a>
+        <a className="wordmark" href="#top" aria-label={t('ServiceFlow 예약 화면', 'ServiceFlow bookings')}>SF</a>
         <div className="title-block" id="top">
-          <p className="eyebrow">VISIT & CARE</p>
-          <h1>서비스 예약</h1>
+          <p className="eyebrow">{t('방문 및 관리', 'VISIT & CARE')}</p>
+          <h1>{t('서비스 예약', 'Service bookings')}</h1>
         </div>
-        <span className="phase">방문 일정 관리</span>
+        <span className="phase">{t('방문 일정 관리', 'Visit scheduling')}</span>
       </header>
 
       <section className="intro">
-        <p className="section-label">나에게 맞는 시간</p>
-        <h2 id="booking-title">방문 예약을 확인하고, 변경·취소하세요.</h2>
+        <p className="section-label">{t('나에게 맞는 시간', 'A time that works for you')}</p>
+        <h2 id="booking-title">{t('방문 예약을 확인하고, 변경·취소하세요.', 'Review, change, or cancel a visit booking.')}</h2>
         <p className="lede">
-          제품과 시간을 선택한 뒤 내용을 확인하면 예약이 저장됩니다.
-          <span role="note" className="dependency-note" aria-label="합성 안내">데모 예약이며 실제 방문은 이루어지지 않습니다.</span>
+          {t('제품과 시간을 선택한 뒤 내용을 확인하면 예약이 저장됩니다.', 'Choose a product and time, then review the details to save the booking.')}
+          <span role="note" className="dependency-note" aria-label={t('합성 안내', 'Demo notice')}>{t('데모 예약이며 실제 방문은 이루어지지 않습니다.', 'This is a demo booking; no real visit will occur.')}</span>
         </p>
       </section>
 
@@ -533,37 +535,37 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
         <div className={`signal ${selectedAccount ? 'ok' : ''}`}>
           <span className="signal-dot" aria-hidden="true" />
           <div>
-            <small>예약 계정</small>
-            <strong>{accountsLoading ? '불러오는 중' : accounts.length === 0 ? '없음' : selectedAccount?.customer_name ?? '선택 필요'}</strong>
+            <small>{t('예약 계정', 'Booking account')}</small>
+            <strong>{accountsLoading ? t('불러오는 중', 'Loading') : accounts.length === 0 ? t('없음', 'None') : selectedAccount?.customer_name ?? t('선택 필요', 'Selection required')}</strong>
           </div>
         </div>
         <div className="signal">
           <span className="signal-dot" aria-hidden="true" />
           <div>
-            <small>전체 예약 기록</small>
-            <strong>{dataLoading ? '갱신 중' : `${bookings.length}건`}</strong>
+            <small>{t('전체 예약 기록', 'All booking records')}</small>
+            <strong>{dataLoading ? t('갱신 중', 'Refreshing') : `${bookings.length}${t('건', '')}`}</strong>
           </div>
         </div>
-        <button className="text-button" type="button" onClick={() => void reloadAll()} disabled={isBusy || !selectedAccount}>데이터 다시 불러오기</button>
+        <button className="text-button" type="button" onClick={() => void reloadAll()} disabled={isBusy || !selectedAccount}>{t('데이터 다시 불러오기', 'Reload data')}</button>
       </section>
 
       <div className="workbench">
         <section className="record-panel" aria-labelledby="booking-form-title">
           <div className="panel-heading">
-            <p className="section-label">NEW APPOINTMENT</p>
-            <h2 id="booking-form-title">방문 예약하기</h2>
+            <p className="section-label">{t('새 예약', 'NEW APPOINTMENT')}</p>
+            <h2 id="booking-form-title">{t('방문 예약하기', 'Book a visit')}</h2>
           </div>
           {!identity && <>
-          <label htmlFor="demo-account">실습 계정</label>
+          <label htmlFor="demo-account">{t('실습 계정', 'Practice account')}</label>
           <select
             id="demo-account"
-            aria-label="합성 계정 선택"
+            aria-label={t('합성 계정 선택', 'Select synthetic account')}
             value={selectedAccountIndex}
             onChange={(event) => handleAccountChange(event.target.value)}
             disabled={!!identity || accountsLoading || isBusy}
           >
             {accounts.length === 0
-              ? <option value="">계정 없음</option>
+              ? <option value="">{t('계정 없음', 'No accounts')}</option>
               : accounts.map((account, index) => (
                 <option value={String(index)} key={account.subject}>
                   [{index}] {account.tenant_name} / {account.customer_name} ({account.subject})
@@ -576,14 +578,14 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
           <form onSubmit={handleCreateProposal}>
             <div className="panel-heading row-heading">
               <div>
-                <p className="section-label">예약 생성</p>
-                <h3 id="create-title">제품과 시간을 선택해 주세요</h3>
+                <p className="section-label">{t('예약 생성', 'Create booking')}</p>
+                <h3 id="create-title">{t('제품과 시간을 선택해 주세요', 'Choose a product and time')}</h3>
               </div>
             </div>
-            <label htmlFor="asset-id">제품</label>
+            <label htmlFor="asset-id">{t('제품', 'Product')}</label>
             <select
               id="asset-id"
-              aria-label="예약 제안 제품"
+              aria-label={t('예약 제안 제품', 'Booking proposal product')}
               value={assetId}
               onChange={(event) => {
                 setAssetId(event.target.value)
@@ -592,16 +594,16 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
               disabled={isBusy || assets.length === 0 || !selectedAccount}
             >
               {assets.length === 0
-                ? <option value="">사용 가능한 제품 없음</option>
+                ? <option value="">{t('사용 가능한 제품 없음', 'No products available')}</option>
                 : assets.map((asset) => (
                   <option value={asset.id} key={asset.id}>{asset.name}</option>
                 ))}
             </select>
 
-            <label htmlFor="slot-id">방문 시간</label>
+            <label htmlFor="slot-id">{t('방문 시간', 'Visit time')}</label>
             <select
               id="slot-id"
-              aria-label="예약 제안 방문 시간"
+              aria-label={t('예약 제안 방문 시간', 'Booking proposal visit time')}
               value={slotId}
               onChange={(event) => {
                 setSlotId(event.target.value)
@@ -610,17 +612,17 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
               disabled={isBusy || slots.length === 0 || !selectedAccount}
             >
               {slots.length === 0
-                ? <option value="">예약 가능한 방문 시간 없음</option>
+                ? <option value="">{t('예약 가능한 방문 시간 없음', 'No visit times available')}</option>
                 : slots.map((slot) => (
                   <option value={slot.id} key={slot.id}>{normalizeTime(slot.starts_at)}</option>
                 ))}
             </select>
             <div className="form-footer">
               <span className={assets.length === 0 || slots.length === 0 ? 'invalid' : ''}>
-                제안 {assets.length > 0 && slotId ? '준비 완료' : '조건 필요'}
+                {t('제안', 'Proposal')} {assets.length > 0 && slotId ? t('준비 완료', 'Ready') : t('조건 필요', 'Requirements needed')}
               </span>
               <button className="save-button" type="submit" disabled={isBusy || !token || !assetId || !slotId || !selectedAccount}>
-                {proposing ? '제안 생성 중…' : '예약 확인'}
+                {proposing ? t('제안 생성 중…', 'Creating proposal…') : t('예약 확인', 'Review booking')}
               </button>
             </div>
           </form>
@@ -628,14 +630,14 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
 
         <section className="records-panel" aria-labelledby="manage-title">
           <div className="panel-heading">
-            <p className="section-label">현재 예약</p>
-            <h2 id="manage-title">예약 관리</h2>
+            <p className="section-label">{t('현재 예약', 'Current bookings')}</p>
+            <h2 id="manage-title">{t('예약 관리', 'Manage bookings')}</h2>
           </div>
 
-          <label htmlFor="manage-booking-id">변경하거나 취소할 예약</label>
+          <label htmlFor="manage-booking-id">{t('변경하거나 취소할 예약', 'Booking to change or cancel')}</label>
           <select
             id="manage-booking-id"
-            aria-label="활성 예약 선택"
+            aria-label={t('활성 예약 선택', 'Select active booking')}
             value={managedBookingId}
             onChange={(event) => {
               setManagedBookingId(event.target.value)
@@ -644,7 +646,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
             disabled={activeBookings.length === 0 || !selectedAccount || isBusy}
           >
             {activeBookings.length === 0
-              ? <option value="">변경 가능한 예약 없음</option>
+              ? <option value="">{t('변경 가능한 예약 없음', 'No bookings available to change')}</option>
               : activeBookings.map((booking) => (
                 <option value={booking.id} key={booking.id}>
                   {findAssetLabel(booking)} / {findSlotLabel(booking.slot_id, booking.starts_at)}
@@ -666,7 +668,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
                 }}
                 disabled={!managedBookingId || isBusy}
               />
-              변경 제안
+              {t('변경 제안', 'Change proposal')}
             </label>
             <label>
               <input
@@ -680,15 +682,15 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
                 }}
                 disabled={!managedBookingId || isBusy}
               />
-              취소 제안
+              {t('취소 제안', 'Cancellation proposal')}
             </label>
 
             {actionKind === 'BOOKING_CHANGE' && (
               <>
-                <label htmlFor="manage-slot-id">변경할 방문 시간</label>
+                <label htmlFor="manage-slot-id">{t('변경할 방문 시간', 'New visit time')}</label>
                 <select
                   id="manage-slot-id"
-                  aria-label="변경 방문 시간 선택"
+                  aria-label={t('변경 방문 시간 선택', 'Select new visit time')}
                   value={manageSlotId}
                   onChange={(event) => {
                     setManageSlotId(event.target.value)
@@ -696,7 +698,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
                   }}
                   disabled={slots.length === 0 || !managedBookingId || isBusy}
                 >
-                  <option value="">변경할 시간을 선택하세요</option>
+                  <option value="">{t('변경할 시간을 선택하세요', 'Select a time to change to')}</option>
                   {slots
                     .filter((slot) => slot.id !== (managedBooking?.slot_id ?? ''))
                     .map((slot) => (
@@ -708,31 +710,31 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
 
             <div className="form-footer">
               <span className={actionKind === 'BOOKING_CHANGE' && !manageSlotId ? 'invalid' : ''}>
-                {actionKind === 'BOOKING_CHANGE' ? '변경: 대상 방문 시간을 선택해 주세요.' : '취소 제안은 예약만 선택하면 됩니다.'}
+                {actionKind === 'BOOKING_CHANGE' ? t('변경: 대상 방문 시간을 선택해 주세요.', 'Change: select the target visit time.') : t('취소 제안은 예약만 선택하면 됩니다.', 'For cancellation, select only a booking.')}
               </span>
               <button className="icon-button" type="submit" disabled={isBusy || !managedBookingId || !selectedAccount || (actionKind === 'BOOKING_CHANGE' && !manageSlotId)}>
-                {actionKind === 'BOOKING_CHANGE' ? '변경 제안' : '취소 제안'}
+                {actionKind === 'BOOKING_CHANGE' ? t('변경 제안', 'Change proposal') : t('취소 제안', 'Cancellation proposal')}
               </button>
             </div>
           </form>
 
-          {message && <p className="message" role="status">{message}</p>}
+          {message && <p className="message" role="status">{localizeMessage(message)}</p>}
         </section>
       </div>
 
       {activeActionSummary && (
         <section className="architecture" aria-labelledby="action-title">
           <div>
-            <p className="section-label">마지막으로 확인해 주세요</p>
-            <h2 id="action-title">예약 확인</h2>
+            <p className="section-label">{t('마지막으로 확인해 주세요', 'Final review')}</p>
+            <h2 id="action-title">{t('예약 확인', 'Confirm booking')}</h2>
           </div>
           <div className="flow-list">
             <ul>
               <li>
                 <strong>{activeActionSummary.kind}</strong>
                 <p>{activeActionSummary.labels}</p>
-                <p>상태: {activeActionSummary.status === 'SUCCEEDED' ? '확정 완료' : '고객 확인 대기'}</p>
-                <p>만료: {activeActionSummary.expiresAt ? normalizeTime(activeActionSummary.expiresAt) : '만료 정보 없음'}</p>
+                <p>{t('상태:', 'Status:')} {activeActionSummary.status === 'SUCCEEDED' ? t('확정 완료', 'Confirmed') : t('고객 확인 대기', 'Awaiting customer confirmation')}</p>
+                <p>{t('만료:', 'Expires:')} {activeActionSummary.expiresAt ? normalizeTime(activeActionSummary.expiresAt) : t('만료 정보 없음', 'No expiry information')}</p>
                 {activeActionSummary.result && <p>{activeActionSummary.result}</p>}
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                   <button
@@ -741,7 +743,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
                     onClick={() => void handleConfirm()}
                     disabled={!canConfirm || confirming}
                   >
-                    {confirming ? '확정 중…' : '예약 확정'}
+                    {confirming ? t('확정 중…', 'Confirming…') : t('예약 확정', 'Confirm booking')}
                   </button>
                   <button
                     className="text-button"
@@ -749,13 +751,13 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
                     onClick={() => setActionCard(null)}
                     disabled={confirming}
                   >
-                    다시 선택
+                    {t('다시 선택', 'Choose again')}
                   </button>
                 </div>
                 <details>
-                  <summary>개발자 상세 보기</summary>
+                  <summary>{t('개발자 상세 보기', 'Developer details')}</summary>
                   <ul>
-                    <li>확인 ID: {activeActionSummary.actionId}</li>
+                    <li>{t('확인 ID:', 'Confirmation ID:')} {activeActionSummary.actionId}</li>
                     <li>payload hash: {activeActionSummary.payloadHash}</li>
                     {activeActionSummary.policyVersion && <li>policy_version: {activeActionSummary.policyVersion}</li>}
                   </ul>
@@ -769,16 +771,16 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
       <section className="records-panel" aria-labelledby="booking-list-title">
         <div className="panel-heading row-heading">
           <div>
-            <p className="section-label">저장된 예약</p>
-            <h2 id="booking-list-title">예약 확인 목록</h2>
+            <p className="section-label">{t('저장된 예약', 'Saved bookings')}</p>
+            <h2 id="booking-list-title">{t('예약 확인 목록', 'Booking list')}</h2>
           </div>
-          <button className="icon-button" type="button" onClick={() => void reloadAll()} disabled={isBusy || !selectedAccount} aria-label="예약 목록 새로고침">↻</button>
+          <button className="icon-button" type="button" onClick={() => void reloadAll()} disabled={isBusy || !selectedAccount} aria-label={t('예약 목록 새로고침', 'Refresh booking list')}>↻</button>
         </div>
-        {bookings.length === 0 && <p className="state-copy">현재 예약이 없습니다.</p>}
-        <ul className="record-list" aria-label="예약 목록">
+        {bookings.length === 0 && <p className="state-copy">{t('현재 예약이 없습니다.', 'There are no current bookings.')}</p>}
+        <ul className="record-list" aria-label={t('예약 목록', 'Booking list')}>
           {bookings.map((booking) => (
             <li key={booking.id}>
-              <p>{booking.status === 'ACTIVE' ? '예약됨' : '취소됨'}</p>
+              <p>{booking.status === 'ACTIVE' ? t('예약됨', 'Booked') : t('취소됨', 'Cancelled')}</p>
               <small>
                 {findAssetLabel(booking)} / {findSlotLabel(booking.slot_id, booking.starts_at)}
               </small>
@@ -788,7 +790,7 @@ export default function BookingPanel({ identity }: { identity?: CustomerIdentity
       </section>
 
       <footer>
-        실습용 예약입니다. 실제 방문 서비스는 제공되지 않습니다.
+        {t('실습용 예약입니다. 실제 방문 서비스는 제공되지 않습니다.', 'This is a practice booking. No real visit service is provided.')}
       </footer>
     </main>
   )

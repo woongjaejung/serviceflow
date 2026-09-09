@@ -6,6 +6,8 @@ A customer-service workflow demo where AI can propose a change, but the server c
 
 ServiceFlow connects conversations, service appointments, replacement requests and staff handoffs. It is a local portfolio project using synthetic customers and a shipping simulator. It does not connect to real customer systems or send real shipments.
 
+The interface starts in English. Use **English / 한국어** on the login page or workspace header to switch languages. Your choice stays on this browser after refresh; conversation content keeps its original language.
+
 ## Explore
 
 - [Recorded UI tour](docs/assets/serviceflow-tour.mp4) — a silent, captioned tour of the local customer workspace. It shows stored synthetic data, not a new model evaluation.
@@ -23,7 +25,7 @@ ServiceFlow connects conversations, service appointments, replacement requests a
 | Server authority | Ownership, policy, current state and confirmation are checked outside the model. |
 | Durable processing | Confirmed replacement jobs survive process restarts; ambiguous external outcomes remain distinct from success. |
 | Staff workflows | Separate customer and agent roles, organization-scoped handoffs and evaluation views. |
-| Practical UX | Responsive navigation, preserved drafts across menus, readable outcomes and jumps to the latest reply. |
+| Practical UX | English/Korean language switching, responsive navigation, preserved drafts, readable outcomes and jumps to the latest reply. |
 | Cost control | Persisted usage accounting, reservation of estimated cost and a configurable cumulative spending cap. |
 
 ## Run locally

@@ -11,6 +11,8 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL,
+    // Existing workflow assertions exercise the Korean interface explicitly.
+    storageState: { cookies: [], origins: [{ origin: baseURL, localStorage: [{ name: 'serviceflow.locale', value: 'ko' }] }] },
     trace: 'retain-on-failure',
   },
   projects: [

@@ -154,3 +154,57 @@ test('mock: handoff during a pending model response leaves the conversation paus
   await expect(page.getByLabel('상담 메시지')).toBeDisabled()
   await expect(page.getByRole('button', { name: '대화 예약 확정', exact: true })).not.toBeVisible()
 })
+
+test.describe('display language', () => {
+  test.use({ storageState: { cookies: [], origins: [] }, locale: 'ko-KR' })
+
+  test('English default, Korean preference survives reload, mobile layout fits', async ({ page }) => {
+    await page.route('**/api/auth/session', route => route.fulfill({ json: { mode: 'oidc', authenticated: false } }))
+    await page.goto('/')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+    await expect(page.getByRole('heading', { name: 'Welcome back.' })).toBeVisible()
+    await page.getByRole('button', { name: '한국어', exact: true }).click()
+    await expect(page.getByRole('link', { name: '로그인', exact: true })).toBeVisible()
+    await page.reload()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ko')
+    await expect(page.getByRole('heading', { name: '다시 만나 반가워요.' })).toBeVisible()
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.getByRole('button', { name: 'English', exact: true }).click()
+    await expect(page.getByRole('link', { name: 'Sign in', exact: true })).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  })
+
+  test('switching preserves confirmation, draft, transcript and request counts', async ({ page }) => {
+    const state = await mockApi(page)
+    await page.goto('/')
+    await page.getByRole('button', { name: '한국어', exact: true }).click()
+    await start(page)
+    await send(page, '가장 빠른 시간')
+    const confirmKo = page.getByRole('button', { name: '대화 예약 확정', exact: true })
+    await expect(confirmKo).toBeEnabled()
+    const calls = state.modelCalls
+    const reads = state.listReads
+    await page.getByRole('button', { name: 'English', exact: true }).click()
+    await expect(page.getByRole('button', { name: 'Confirm booking in conversation', exact: true })).toBeEnabled()
+    await expect(page.locator('.assistant-bubble')).toHaveText('ServiceFlow예약 제안을 확인해 주세요.')
+    await page.getByLabel('Support message', { exact: true }).fill('Keep my draft — 작성 중')
+    await page.getByRole('button', { name: '한국어', exact: true }).click()
+    await expect(page.getByLabel('상담 메시지', { exact: true })).toHaveValue('Keep my draft — 작성 중')
+    await expect(confirmKo).toBeDisabled()
+    expect(state.modelCalls).toBe(calls)
+    expect(state.listReads).toBe(reads)
+  })
+
+  test('language switch works when browser storage is unavailable', async ({ page }) => {
+    await page.addInitScript(() => {
+      Storage.prototype.getItem = () => { throw new DOMException('Storage disabled', 'SecurityError') }
+      Storage.prototype.setItem = () => { throw new DOMException('Storage disabled', 'SecurityError') }
+    })
+    await page.route('**/api/auth/session', route => route.fulfill({ json: { mode: 'oidc', authenticated: false } }))
+    await page.goto('/')
+    await expect(page.getByRole('heading', { name: 'Welcome back.' })).toBeVisible()
+    await page.getByRole('button', { name: '한국어', exact: true }).click()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ko')
+    await expect(page.getByRole('link', { name: '로그인', exact: true })).toBeVisible()
+  })
+})
