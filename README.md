@@ -8,13 +8,19 @@ ServiceFlow connects conversations, service appointments, replacement requests a
 
 The interface starts in English. Use **English / 한국어** on the login page or workspace header to switch languages. Your choice stays on this browser after refresh; conversation content keeps its original language.
 
+## How it works
+
+![ServiceFlow workflow: a customer message is saved as a turn and a budget is reserved, the model proposes one tool call, the server checks ownership, policy and state and stores only a proposal, the customer confirms, and the server rechecks before saving a booking or queuing a durable replacement job; a handoff pauses the AI until a staff agent resolves it](docs/assets/workflow.png)
+
+The model can only propose. Server code decides what is allowed, and nothing is saved until the customer confirms.
+
 ## Explore
 
 - [Recorded UI tour](docs/assets/serviceflow-tour.mp4) — a silent, captioned tour of the local customer workspace. It shows stored synthetic data, not a new model evaluation.
 - [Six-minute guided demo](docs/DEMO.md) — narration, workflow and verification points.
 - [Architecture](docs/ARCHITECTURE.md) — trust boundaries, confirmation, durable jobs and recovery.
 - [Local setup](docs/LOCAL_SETUP.md) — run the login experience with a fake model and no provider key.
-- [Evaluation](docs/EVALUATION.md) — fixed scenarios, multi-turn checks and honest measurement boundaries.
+- [Evaluation](docs/EVALUATION.md) — fixed scenarios, multi-turn checks, the recorded OpenAI runs and honest measurement boundaries.
 
 ## What it demonstrates
 

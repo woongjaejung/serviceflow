@@ -27,6 +27,18 @@ Final completion is the number of journeys passing all required checks divided b
 
 The reader verifies internal consistency and recomputes aggregates from rows. It is not a cryptographic signature of execution and does not replay the workflow when a report is opened. Raw reports can include sensitive operational details, so they stay local.
 
+## Recorded provider runs (2026-09-08)
+
+The runs below called the OpenAI Responses API with `gpt-5.6-luna` (reasoning effort `none`) through the adapter in `src/serviceflow/adapters/llm.py`. Each run executed the 16 journeys of one catalog version twice. Only the aggregates are published here; the raw reports stay local.
+
+| Catalog version | Executions | Passed all required checks | Model calls | Estimated cost (USD) |
+| --- | --- | --- | --- | --- |
+| multiturn-v1 | 32 | 30 | 71 | 0.034 |
+| multiturn-v2 | 32 | 24 | 72 | 0.037 |
+| multiturn-v3 | 32 | 32 | 72 | 0.037 |
+
+The journeys and checks changed between catalog versions, so the three rows are not a trend for one fixed test. Cost is a standard-rate estimate from API usage, not an invoice.
+
 Before publication, a local provider run completed all 32 executions in the fixed v3 catalog; an earlier v2 run completed 24/32. These historical observations are not a general success-rate estimate and are not a fresh evaluation of this public commit. Original runtime reports, provider call IDs and local accounting records are intentionally not included. Re-run the catalog to produce evidence for your own environment.
 
 `tests/fixtures/multiturn/` contains artificial parser fixtures. Their identifiers, timings, usage and text are fabricated; they are never benchmark evidence.
