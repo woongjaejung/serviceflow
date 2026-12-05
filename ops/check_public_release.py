@@ -17,6 +17,8 @@ DOCS = {
     "docs/assets/login.png",
     "docs/assets/customer-workspace.png",
     "docs/assets/serviceflow-tour.mp4",
+    "docs/assets/demo-walkthrough.mp4",
+    "docs/assets/demo-walkthrough.gif",
     "docs/assets/workflow.png",
     "ops/RUNBOOK.md",
     "ops/container/README.md",
